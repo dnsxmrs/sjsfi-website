@@ -1,23 +1,21 @@
 import AIGeneratedWarning from "@/components/AIGeneratedWarning";
 import { getVacancies } from "../../_actions/careers";
 import { Globe } from "lucide-react";
-import { trackPageVisit } from "@/app/_actions/trackPageVisit";
 
 export const metadata = {
-    title: "Careers | SJSFI",
+    title: "Careers",
     description:
         "Explore career opportunities at Saint Joseph School of Fairview Inc. and join our dedicated team.",
 };
 
 export default async function Career() {
     const vacancies = await getVacancies();
-    await trackPageVisit('careers');
 
     return (
-        <div className="bg-white px-6 py-8 md:px-16 lg:px-32">
+        <div className="content-page">
             <AIGeneratedWarning />
 
-            <div className="space-y-16 text-justify">
+            <div className="content-page__sections">
                 <section>
                     <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
                         Careers at SJSFI
@@ -37,9 +35,9 @@ export default async function Career() {
                     </p>
                 </section>
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Current Job Openings
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         We are currently looking for qualified and passionate individuals to
                         join our team. Explore the available positions below and find the
@@ -49,7 +47,7 @@ export default async function Career() {
                     {vacancies.length > 0 ? (
                         <div className="grid md:grid-cols-2 gap-6 mt-6">
                             {vacancies.map((vacancy) => (
-                                <div key={vacancy.id} className="bg-red-50 p-6 rounded-lg border-l-4 border-[#800000]">
+                                <div key={vacancy.id} className="rounded-lg border border-red-100 bg-red-50 p-6">
                                     <h3 className="text-[#800000] font-semibold text-lg mb-3">
                                         {vacancy.title}
                                     </h3>
@@ -83,9 +81,9 @@ export default async function Career() {
                     </p>
                 </section>
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Why Work at SJSFI?
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         SJSFI offers more than just a job - we provide a fulfilling career
                         where you can make a lasting difference in the lives of young
@@ -144,9 +142,9 @@ export default async function Career() {
                     </div>
                 </section>
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Application Process
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         Ready to join our team? Follow these simple steps to apply for a
                         position at SJSFI. We encourage all qualified candidates to submit

@@ -1,19 +1,21 @@
-import { trackPageVisit } from "@/app/_actions/trackPageVisit";
 import AIGeneratedWarning from "../../../components/AIGeneratedWarning";
 
-export default async function TermsOfServicePage() {
-    // Track page visit when the page loads
-    await trackPageVisit('terms-of-service');
+export const metadata = {
+    title: "Terms of Service",
+    description: "Terms governing use of the Saint Joseph School of Fairview Inc. website and services.",
+};
 
+export default function TermsOfServicePage() {
     return (
-        <div className="bg-white px-6 py-8 md:px-16 lg:px-32">
+        <div className="content-page content-page--prose">
             <AIGeneratedWarning />
-            <div className="space-y-16 text-justify">
+            <div className="content-page__sections">
                 <section>
                     <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
                         Terms of Service
                     </h1>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">                        These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the Saint Joseph School of Fairview Inc. (SJSFI) website
+                    <p className="text-black font-normal text-base md:text-lg pt-4">
+                        These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the Saint Joseph School of Fairview Inc. (SJSFI) website
                         and educational services. By accessing our website or utilizing our services, you agree to be bound by these Terms.
                         Please read them carefully before proceeding.
                     </p>

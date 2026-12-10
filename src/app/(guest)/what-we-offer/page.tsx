@@ -1,12 +1,12 @@
-import { trackPageVisit } from "@/app/_actions/trackPageVisit";
+export const metadata = {
+    title: "What We Offer",
+    description: "Explore Saint Joseph School of Fairview's academic programs, curriculum, and learning opportunities.",
+};
 
-export default async function WhatWeOfferPage() {
-    // Track page visit when the page loads
-    await trackPageVisit('what-we-offer');
-
+export default function WhatWeOfferPage() {
     return (
-        <div className="bg-white px-6 py-8 md:px-16 lg:px-32">
-            <div className="space-y-16 text-justify">
+        <div className="content-page">
+            <div className="content-page__sections">
                 {/* The Josephian Education */}
                 <section>
                     <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
@@ -28,9 +28,9 @@ export default async function WhatWeOfferPage() {
 
                 {/* Programs Offering */}
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Programs Offering
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         Catering to the educational journey from Kindergarten to 12th Grade (K to 12), our institution ensures a seamless transition through the critical stages of a student&apos;s development. This continuum in education not only imparts a consistent and coherent learning experience but also fortifies the intellectual growth of our students over time.
                     </p>
@@ -150,16 +150,16 @@ export default async function WhatWeOfferPage() {
 
                 {/* Academic Framework */}
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Academic Framework
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         The curriculum at Saint Joseph School of Fairview fosters the comprehensive growth of learners by combining academic excellence with the development of Josephian values. It integrates both scholastic and non-scholastic components, striking a balance between knowledge acquisition and character development.
                     </p>
 
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl mt-8 mb-4">
+                    <h3 className="text-[#800000] font-semibold text-xl md:text-2xl mt-8 mb-4">
                         Core Components
-                    </h2>
+                    </h3>
 
                     <div className="mt-8 space-y-6 text-gray-800">
                         <div>
@@ -230,9 +230,9 @@ export default async function WhatWeOfferPage() {
 
                 {/* Academic Programs by Level */}
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Academic Programs
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         Our comprehensive curriculum is designed to provide students with a well-rounded education at every level, from preschool through junior high school.
                     </p>

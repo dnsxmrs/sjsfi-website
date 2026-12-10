@@ -1,19 +1,15 @@
-import { trackPageVisit } from "@/app/_actions/trackPageVisit";
 import AIGeneratedWarning from "../../../components/AIGeneratedWarning";
 
 export const metadata = {
-    title: "Data Privacy Notice | SJSFI",
+    title: "Data Privacy Notice",
     description: "Data Privacy Notice of Saint Joseph School of Fairview Inc. in compliance with Republic Act No. 10173 (Data Privacy Act of 2012).",
 };
 
-export default async function DataPrivacyPage() {
-
-    await trackPageVisit('data-privacy');
-
+export default function DataPrivacyPage() {
     return (
-        <div className="bg-white px-6 py-8 md:px-16 lg:px-32">
+        <div className="content-page content-page--prose">
             <AIGeneratedWarning />
-            <div className="space-y-16 text-justify">
+            <div className="content-page__sections">
                 <section>
                     <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
                         Data Privacy Notice
