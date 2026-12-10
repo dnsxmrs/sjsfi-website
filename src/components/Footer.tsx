@@ -1,6 +1,7 @@
 'use client';
 
 import React from "react";
+import Link from "next/link";
 
 const Footer = () => {
     const scrollToTop = () => {
@@ -16,13 +17,15 @@ const Footer = () => {
         { name: 'Be a Josephian', href: '/be-a-josephian' },
         { name: 'Careers at SJSFI', href: '/careers' },
         { name: 'What We Offer', href: '/what-we-offer' },
+        { name: 'Announcements', href: '/announcements' },
+        { name: 'News', href: '/news' },
         // { name: 'Contact', href: '#' }
     ];
 
     const importantLinks = [
-        { name: 'HRMS Portal', href: 'https://hrms-v2-azure.vercel.app/' },
+        { name: 'Faculty Portal', href: 'https://hrms-v2-azure.vercel.app/' },
         // { name: 'LMS Portal', href: 'https://lms-project-nine-delta.vercel.app/' },
-        { name: 'SIS Portal', href: 'https://sjsfi-sis.vercel.app/' },
+        { name: 'Student Portal', href: 'https://sjsfi-sis.vercel.app/' },
         // { name: 'Career Guidance', href: '#' },
         // { name: 'Alumni', href: '#' }
     ];
@@ -58,14 +61,14 @@ const Footer = () => {
                     <div>
                         <h4 className="font-poppins font-semibold text-base mb-4">Quick Links</h4>
                         <ul className="space-y-2">
-                            {quickLinks.map((link, index) => (
-                                <li key={index}>
-                                    <a
+                            {quickLinks.map((link) => (
+                                <li key={link.href}>
+                                    <Link
                                         href={link.href}
                                         className="font-poppins font-light text-sm hover:text-yellow-300 transition-colors duration-200"
                                     >
                                         {link.name}
-                                    </a>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -75,8 +78,8 @@ const Footer = () => {
                     <div>
                         <h4 className="font-poppins font-semibold text-base mb-4">Important Links</h4>
                         <ul className="space-y-2">
-                            {importantLinks.map((link, index) => (
-                                <li key={index}>
+                            {importantLinks.map((link) => (
+                                <li key={link.href}>
                                     <a
                                         href={link.href}
                                         className="font-poppins font-light text-sm hover:text-yellow-300 transition-colors duration-200"
@@ -92,20 +95,26 @@ const Footer = () => {
                     <div>
                         <h4 className="font-poppins font-semibold text-base mb-4">Important Notices</h4>
                         <div className="space-y-3 text-sm">
-                            <div className="bg-white/10 p-3 rounded">
-                                <p className="font-medium text-yellow-300">Enrollment 2025-2026</p>
-                                <p className="font-light text-xs mt-1">Now accepting applications</p>
+                            <div className="rounded border border-white/15 bg-white/10 p-3">
+                                <p className="font-medium text-yellow-300">Admissions</p>
+                                <p className="mt-1 font-light text-xs">Explore enrollment information for prospective Josephians.</p>
+                                <Link
+                                    href="/be-a-josephian"
+                                    className="mt-3 inline-flex min-h-10 items-center text-xs font-semibold underline underline-offset-4 hover:text-yellow-300"
+                                >
+                                    Admission details
+                                </Link>
                             </div>
                             <div className="space-y-2">
-                                <a href="/privacy-policy" className="block font-light text-sm hover:text-yellow-300 transition-colors">
+                                <Link href="/privacy-policy" className="block font-light text-sm hover:text-yellow-300 transition-colors">
                                     Privacy Policy
-                                </a>
-                                <a href="/terms-of-service" className="block font-light text-sm hover:text-yellow-300 transition-colors">
+                                </Link>
+                                <Link href="/terms-of-service" className="block font-light text-sm hover:text-yellow-300 transition-colors">
                                     Terms of Service
-                                </a>
-                                <a href="/data-privacy" className="block font-light text-sm hover:text-yellow-300 transition-colors">
+                                </Link>
+                                <Link href="/data-privacy" className="block font-light text-sm hover:text-yellow-300 transition-colors">
                                     Data Privacy Notice
-                                </a>
+                                </Link>
                             </div>
                         </div>
                     </div>
