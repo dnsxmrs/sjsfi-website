@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    domains: ['res.cloudinary.com'],
+    remotePatterns: [{ hostname: 'res.cloudinary.com' }],
   },
   webpack: (config, { isServer }) => {
     if (isServer) {
