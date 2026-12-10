@@ -1,18 +1,13 @@
-import { trackPageVisit } from "@/app/_actions/trackPageVisit";
-
 export const metadata = {
-    title: "Be a Josephian | SJSFI",
+    title: "Be a Josephian",
     description:
         "Learn how to become a Josephian at Saint Joseph School of Fairview Inc.",
 };
 
-export default async function Josephian() {
-
-    await trackPageVisit('be-a-josephian');
-
+export default function Josephian() {
     return (
-        <div className="bg-white px-6 py-8 md:px-16 lg:px-32">
-            <div className="space-y-16 text-justify">
+        <div className="content-page">
+            <div className="content-page__sections">
                 <section>
                     <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
                         Be a Josephian
@@ -33,9 +28,9 @@ export default async function Josephian() {
                     </p>
                 </section>
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Age Qualifications
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         Students must meet the following age requirements on or at least one month after school opening:
                     </p>
@@ -56,9 +51,9 @@ export default async function Josephian() {
                 </section>
 
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Admission Procedure
-                    </h1>
+                    </h2>
 
                     <div className="mt-6 space-y-6">
                         <div>
@@ -130,7 +125,7 @@ export default async function Josephian() {
                                 Submit the completed application form along with the required documents to the Admission Office.
                                 All prerequisite documents must be submitted and will become part of the school&apos;s permanent records.
                             </p>
-                            <p className="text-gray-700 italic text-sm bg-yellow-50 p-3 rounded border-l-4 border-yellow-400">
+                            <p className="rounded border border-yellow-200 bg-yellow-50 p-3 text-sm italic text-gray-700">
                                 Note: Documents will not be returned once enrolled. Please present original copies for verification
                                 along with photocopies.
                             </p>
@@ -172,9 +167,9 @@ export default async function Josephian() {
                     </div>
                 </section>
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Documentary Requirements
-                    </h1>
+                    </h2>
 
                     <div className="mt-6 space-y-8">
                         <div>
@@ -284,9 +279,9 @@ export default async function Josephian() {
                 </section>
 
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Payment Options
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         Parents/Guardians have the option to choose from the following modes of payment:
                     </p>
@@ -311,9 +306,9 @@ export default async function Josephian() {
                 </section>
 
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Tuition Discounts
-                    </h1>
+                    </h2>
                     <p className="text-black font-normal text-base md:text-lg pt-4">
                         Discounts on tuition fees are available when multiple siblings are enrolled,
                         and they apply to the younger siblings as follows:
@@ -336,7 +331,7 @@ export default async function Josephian() {
                             <span className="text-gray-700">50% discount</span>
                         </div>
                     </div>
-                    <div className="mt-6 bg-blue-50 p-4 rounded border-l-4 border-blue-400">
+                    <div className="mt-6 rounded border border-blue-200 bg-blue-50 p-4">
                         <p className="text-gray-700 text-sm">
                             <strong>Additional Discounts Available:</strong> Academic Awardee Discount for honor students
                             and Early Bird Discount for early payment. Please inquire at the Cashier&apos;s Office for more details.
@@ -345,9 +340,9 @@ export default async function Josephian() {
                 </section>
 
                 <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
                         Important Policies
-                    </h1>
+                    </h2>
 
                     <div className="mt-6 space-y-6">
                         <div>

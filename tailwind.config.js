@@ -7,12 +7,12 @@ const config = {
   ],  theme: {
     extend: {
       screens: {
-        'custom-900': '900px',
+        'custom-lg': '1120px',
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)"],
-        mono: ["var(--font-geist-mono)"],
-        poppins: ["var(--font-poppins)"],
+        sans: ["var(--font-poppins-family)", "Arial", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        poppins: ["var(--font-poppins-family)", "Arial", "sans-serif"],
       },
     },
   },

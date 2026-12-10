@@ -1,19 +1,15 @@
-import { trackPageVisit } from "@/app/_actions/trackPageVisit";
 import AIGeneratedWarning from "../../../components/AIGeneratedWarning";
 
 export const metadata = {
-    title: "Privacy Policy | SJSFI",
+    title: "Privacy Policy",
     description: "Privacy Policy of Saint Joseph School of Fairview Inc. outlining our commitment to protecting your privacy and personal information.",
 };
 
-export default async function PrivacyPolicyPage() {
-
-    await trackPageVisit('privacy-policy');
-
+export default function PrivacyPolicyPage() {
     return (
-        <div className="bg-white px-6 py-8 md:px-16 lg:px-32">
+        <div className="content-page content-page--prose">
             <AIGeneratedWarning />
-            <div className="space-y-16 text-justify">
+            <div className="content-page__sections">
                 <section>
                     <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
                         Privacy Policy

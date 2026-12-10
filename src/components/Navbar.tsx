@@ -1,58 +1,78 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const desktopLinkClassName =
+    "whitespace-nowrap font-poppins text-[15px] font-medium leading-[1.15] tracking-wide transition-opacity hover:opacity-75";
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-    const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen);
-    };
+    useEffect(() => {
+        if (!isMenuOpen) {
+            return;
+        }
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setIsMenuOpen(false);
+                menuButtonRef.current?.focus();
+            }
+        };
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isMenuOpen]);
 
     const closeMenu = () => {
         setIsMenuOpen(false);
     };
 
     return (
-        <nav className="relative w-full">
-            <div className="relative flex w-full bg-[#800000] min-h-[60px] md:min-h-[80px] custom-lg:min-h-[90px]">
-                <div className="absolute top-0 left-0 z-19 ">
-                    <Link href="/" passHref className="hidden custom-lg:flex ">
-                        <Image
-                            src="/assets/Navbar.webp"
-                            alt="Saint Joseph School Logo"
-                            width={0}
-                            height={0}
-                            sizes="100vw"
-                            className="custom-lg:h-[90px] w-auto object-contain"
-                        />
-                    </Link>
-                </div>
-
-                <div className="custom-lg:hidden align-center flex items-center justify-start ml-5">
-                    <Image
-                        src="/assets/school-logo.webp"
-                        alt="Saint Joseph School Logo"
-                        width={0}
-                        height={0}
-                        sizes="100vw"
-                        className="h-[40px] md:h-[60px] w-auto object-contain"
+        <header className="sticky top-0 z-30 w-full">
+            <div className="relative flex min-h-20 items-center gap-3 bg-[#800000] px-3 py-3 text-white sm:px-5 md:min-h-[88px] custom-lg:min-h-24 custom-lg:gap-4 custom-lg:px-6 custom-lg:py-0">
+                <Link
+                    href="/"
+                    aria-label="Saint Joseph School of Fairview Inc. homepage"
+                    className="flex min-w-0 flex-1 items-center gap-3 custom-lg:gap-0"
+                >
+                    <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-0 z-20 hidden h-[200px] w-[200px] rounded-full bg-sjsfi-maroon custom-lg:block"
                     />
-                    <Link href="/" passHref className="custom-lg:hidden font-poppins text-white text-xs sm:text-lg md:text-xl font-medium tracking-wide pl-2">
-                        SAINT JOSEPH SCHOOL OF FAIRVIEW INC.
-                    </Link>
-                </div>
+                    <Image
+                        src="/assets/school-logo1.png"
+                        alt=""
+                        width={2048}
+                        height={2048}
+                        priority
+                        sizes="(min-width: 1120px) 180px, 64px"
+                        className="h-14 w-14 shrink-0 object-contain sm:h-16 sm:w-16 custom-lg:absolute custom-lg:left-2.5 custom-lg:top-2.5 custom-lg:z-30 custom-lg:h-[180px] custom-lg:w-[180px]"
+                    />
+                    <span className="min-w-0 custom-lg:ml-[180px]">
+                        <span className="block text-sm font-semibold leading-tight sm:text-base md:text-lg custom-lg:text-[28px] custom-lg:leading-[1.1] custom-lg:tracking-wider">
+                            Saint Joseph School of Fairview Inc.
+                        </span>
+                        <span className="mt-2 block text-xs leading-snug text-white/85 sm:text-sm custom-lg:text-[14px] custom-lg:leading-[1.15] custom-lg:tracking-wide">
+                            Atherton Street, Phase 8, North Fairview, Quezon City
+                        </span>
+                    </span>
+                </Link>
 
-                {/* Desktop Navigation */}
-                <div className="hidden custom-lg:flex flex-col flex-1 h-[90px]">
-                    <div className="flex justify-end items-center pr-4 lg:pr-10 text-white space-x-2 md:space-x-4 basis-7/16">
+                <div className="relative ml-auto hidden self-stretch flex-col custom-lg:flex">
+                    <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 -left-12 -right-6 z-0 h-1/2 bg-[#FFD700] [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)]"
+                    />
+                    <div className="relative z-10 flex flex-1 items-center justify-end gap-9">
                         <a
                             href="https://sjsfi-sis.vercel.app/"
                             title="Go to SJSFI-SIS Portal (preview)"
-                            className="hover:text-[#FFD700] text-xs md:text-xs font-sans tracking-wider"
+                            className={`${desktopLinkClassName} text-white`}
                         >
-                            SJSFI-SIS
+                            Student Portal
                         </a>
                         {/* <a
                             href="https://lms-project-nine-delta.vercel.app/"
@@ -64,84 +84,84 @@ const Navbar = () => {
                         <a
                             href="https://hrms-v2-azure.vercel.app/"
                             title="Go to SJSFI-HRMS Portal (preview)"
-                            className="hover:text-[#FFD700] text-xs md:text-xs font-sans tracking-wider"
+                            className={`${desktopLinkClassName} text-white`}
                         >
-                            SJSFI-HRMS
+                            Faculty Portal
                         </a>
                     </div>
 
-                    <div
-                        className="text-white basis-9/16 flex items-center"
-                        style={{
-                            backgroundImage: "url('/assets/texture-background.webp')",
-                            backgroundSize: "cover",
-                            backgroundPosition: "center",
-                        }}
-                    >
-                        <div className="flex justify-end items-center pr-4 lg:pr-10 space-x-4 lg:space-x-8 w-full">
-                            <Link
-                                href="/about"
-                                className="hover:text-[#FFD700] text-sm md:text-base font-poppins"
-                            >
-                                About SJSFI
-                            </Link>
-                            <Link
-                                href="/what-we-offer"
-                                className="hover:text-[#FFD700] text-sm md:text-base font-poppins"
-                            >
-                                What We Offer
-                            </Link>
-                            <Link
-                                href="/be-a-josephian"
-                                className="hover:text-[#FFD700] text-sm md:text-base font-poppins"
-                            >
-                                Be a Josephian
-                            </Link>
-                            <Link
-                                href="/careers"
-                                className="hover:text-[#FFD700] text-sm md:text-base font-poppins"
-                            >
-                                Careers at SJSFI
-                            </Link>
-                        </div>
-                    </div>
+                    <nav aria-label="Primary" className="relative z-10 flex flex-1 items-center justify-end gap-x-9 pl-[3px]">
+                        <Link
+                            href="/about"
+                            className={`${desktopLinkClassName} text-black`}
+                        >
+                            About SJSFI
+                        </Link>
+                        <Link
+                            href="/what-we-offer"
+                            className={`${desktopLinkClassName} text-black`}
+                        >
+                            What We Offer
+                        </Link>
+                        <Link
+                            href="/be-a-josephian"
+                            className={`${desktopLinkClassName} text-black`}
+                        >
+                            Be a Josephian
+                        </Link>
+                        <Link
+                            href="/careers"
+                            className={`${desktopLinkClassName} text-black`}
+                        >
+                            Careers at SJSFI
+                        </Link>
+                    </nav>
                 </div>
 
-                {/* Mobile Navigation - Hamburger Button */}
-                <div className="custom-lg:hidden flex flex-1 items-center justify-end pr-4">
-                    <button
-                        onClick={toggleMenu}
-                        className="text-white hover:text-[#FFD700] transition-colors duration-200 z-30 relative"
-                        aria-label="Toggle menu"
-                    >
-                        <div className="w-6 h-6 flex flex-col justify-center items-center">
-                            <span
-                                className={`block w-6 h-0.5 bg-current transition-all duration-300 ${isMenuOpen ? "rotate-45 translate-y-1.5" : ""
-                                    }`}
-                            ></span>
-                            <span
-                                className={`block w-6 h-0.5 bg-current mt-1 transition-all duration-300 ${isMenuOpen ? "opacity-0" : ""
-                                    }`}
-                            ></span>
-                            <span
-                                className={`block w-6 h-0.5 bg-current mt-1 transition-all duration-300 ${isMenuOpen ? "-rotate-45 -translate-y-1.5" : ""
-                                    }`}
-                            ></span>
-                        </div>
-                    </button>
-                </div>
+                <button
+                    ref={menuButtonRef}
+                    onClick={() => setIsMenuOpen((open) => !open)}
+                    className="relative z-30 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded text-white transition-colors duration-200 hover:text-[#FFD700] custom-lg:hidden"
+                    aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={isMenuOpen}
+                    aria-controls="mobile-navigation"
+                >
+                    <div className="flex h-6 w-6 flex-col items-center justify-center">
+                        <span
+                            className={`block h-0.5 w-6 bg-current transition-all duration-300 ${isMenuOpen ? "translate-y-1.5 rotate-45" : ""
+                                }`}
+                        ></span>
+                        <span
+                            className={`mt-1 block h-0.5 w-6 bg-current transition-all duration-300 ${isMenuOpen ? "opacity-0" : ""
+                                }`}
+                        ></span>
+                        <span
+                            className={`mt-1 block h-0.5 w-6 bg-current transition-all duration-300 ${isMenuOpen ? "-translate-y-1.5 -rotate-45" : ""
+                                }`}
+                        ></span>
+                    </div>
+                </button>
             </div>
 
             {/* Mobile Menu Overlay */}
             {isMenuOpen && (
-                <div
-                    className="custom-lg:hidden fixed inset-0 backdrop-blur-[2px] z-20"
+                <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="fixed inset-0 z-20 bg-black/30 custom-lg:hidden"
                     onClick={closeMenu}
-                ></div>
+                >
+                    <span className="sr-only">Close navigation menu</span>
+                </button>
             )}
 
             {/* Mobile Menu */}
-            <div
+            <nav
+                id="mobile-navigation"
+                aria-label="Mobile navigation"
+                aria-hidden={!isMenuOpen}
+                inert={!isMenuOpen}
                 className={`custom-lg:hidden fixed top-0 right-0 h-full w-80 max-w-[80vw] bg-[#7F3F41] transform transition-transform duration-300 ease-in-out z-25 ${isMenuOpen ? "translate-x-0" : "translate-x-full"
                     }`}
             // style={{
@@ -220,8 +240,8 @@ const Navbar = () => {
                         </div>
                     </div>
                 </div>
-            </div>
-        </nav>
+            </nav>
+        </header>
     );
 };
 
