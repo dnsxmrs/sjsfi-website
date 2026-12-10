@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/dnsxmrs/sjsfi-website/compare/sjsfi-website-v2-v0.2.0...sjsfi-website-v2-v0.2.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **release:** run versioning on master ([61ae7e4](https://github.com/dnsxmrs/sjsfi-website/commit/61ae7e4a70d505a4dda026849eb43c8d1b989d49))
+
 ## [0.2.0](https://github.com/dnsxmrs/sjsfi-website/compare/sjsfi-website-v2-v0.1.0...sjsfi-website-v2-v0.2.0) (2026-12-10)
 
 
