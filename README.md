@@ -101,14 +101,14 @@ The `vercel-build` script generates Prisma Client and builds the Next.js applica
 
 ## Releases
 
-Release Please manages versions from Conventional Commits pushed to the `feature-1` branch:
+Release Please runs on `master` and manages versions from Conventional Commits merged into that branch. Use `feature-1` for development and merge completed changes into `master` to prepare a release:
 
 - `fix: ...` and `perf: ...` create patch releases.
 - `feat: ...` creates a minor release.
 - A breaking change creates a major release. Mark it with `!` (for example, `feat!: ...`) or add a `BREAKING CHANGE:` footer.
 - Other commit types, such as `docs:` and `chore:`, do not trigger a release unless they include a breaking change.
 
-Release Please opens or updates a release pull request with the version and changelog. Merging that pull request creates the GitHub release and version tag. The website is not published to npm. GitHub Actions must be allowed to create pull requests in the repository settings.
+Release Please opens or updates a release pull request against `master` with the version and changelog. Merging that release pull request creates the GitHub release and version tag. The website is not published to npm. GitHub Actions must be allowed to create pull requests in the repository settings.
 
 ## Contributing
 
