@@ -1,11 +1,19 @@
 'use server';
 
 import { prisma } from '@/services/prisma';
+import { isPageName } from '@/lib/pageVisits';
 
 export async function trackPageVisit(pageName: string): Promise<void> {
-    try {
-        console.log('🔍 trackPageVisit called with pageName:', pageName);
+    if (process.env.NODE_ENV !== 'production') {
+        return;
+    }
 
+    if (!isPageName(pageName)) {
+        console.error('Invalid page name for visit tracking:', pageName);
+        return;
+    }
+
+    try {
         // Get current UTC time
         const now = new Date();
         // Calculate PH time
@@ -45,10 +53,7 @@ export async function trackPageVisit(pageName: string): Promise<void> {
 
             // console.log('✅ Record updated successfully, new count:', updatedVisit.count);
         } else {
-            // Create new record if it doesn't exist
-            console.log('🆕 Creating new record for page:', pageName);
-
-            const newVisit = await prisma.pageVisit.create({
+            await prisma.pageVisit.create({
                 data: {
                     pageName: pageName,
                     count: 1,
@@ -56,8 +61,6 @@ export async function trackPageVisit(pageName: string): Promise<void> {
                     updatedAt: now,
                 },
             });
-
-            console.log('✅ New record created successfully:', newVisit);
         }
     } catch (error) {
         console.error('❌ Error tracking page visit:', error);
