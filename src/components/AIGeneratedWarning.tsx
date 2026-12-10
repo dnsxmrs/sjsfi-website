@@ -2,11 +2,12 @@ import React from 'react';
 
 export default function AIGeneratedWarning() {
     return (
-        <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 py-4 mb-4 shadow-md rounded-md">
-            <div className="flex">
-                <div className="flex-shrink-0">
+        <aside role="note" className="mb-8 rounded-xl border border-amber-300 bg-amber-50 p-4 sm:p-5">
+            <div className="flex items-start gap-3">
+                <div className="shrink-0">
                     <svg
-                        className="h-5 w-5 text-yellow-400"
+                        aria-hidden="true"
+                        className="mt-0.5 h-5 w-5 text-amber-700"
                         viewBox="0 0 20 20"
                         fill="currentColor"
                     >
@@ -17,16 +18,21 @@ export default function AIGeneratedWarning() {
                         />
                     </svg>
                 </div>
-                <div className="ml-3">
-                    <p className="text-sm text-yellow-700">
-                        <strong>Notice:</strong> This content is AI-generated and may
-                        not reflect the complete or accurate information about Saint
-                        Joseph School of Fairview Inc. For official and comprehensive
-                        details about the school, please <a href='https://www.facebook.com/sjsfi96/' className='underline' title='SJSFI Facebook'>contact the institution</a>
-                        &nbsp;directly.
+                <div>
+                    <p className="text-sm leading-6 text-amber-950">
+                        <strong>Content notice:</strong> This page contains AI-generated information and may be incomplete or inaccurate.
+                        For official details, please{" "}
+                        <a
+                            href="https://www.facebook.com/sjsfi96/"
+                            className="font-semibold underline underline-offset-2 hover:text-[#800000] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800000]"
+                            title="Contact SJSFI on Facebook"
+                        >
+                            contact SJSFI directly
+                        </a>
+                        .
                     </p>
                 </div>
             </div>
-        </div>
+        </aside>
     );
 }

@@ -202,9 +202,11 @@ Your Role:
 - If you don't know something specific, direct them to contact the school
 - Keep responses concise and friendly`;
 
-        // Use gemini-2.5-flash with system instruction
+        const geminiModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"; // Use environment variable or default
+
+        // Use the specified Gemini model with system instruction
         const model = genAI.getGenerativeModel({
-            model: "gemini-2.5-flash",
+            model: geminiModel,
             systemInstruction: systemInstruction
         });
 
@@ -310,12 +312,12 @@ export const getChatbotResponse = async (
         // 1. Generate embedding for user question
         const userEmbedding = await generateEmbeddingExternalCopy(userMessage);
 
-        console.log("User embedding generated:", userEmbedding);
+        // console.log("User embedding generated:", userEmbedding);
 
         // 2. Fetch all queries from DB
         const allQueries = await fetchAllQueriesFromDB();
 
-        console.log(`Fetched ${allQueries.length} queries from database.`);
+        // console.log(`Fetched ${allQueries.length} queries from database.`);
 
         // 3. Calculate similarities
         const similarities = allQueries.map(query => ({
@@ -324,9 +326,9 @@ export const getChatbotResponse = async (
         }));
         similarities.sort((a, b) => b.similarity - a.similarity);
 
-        console.log("Similarities calculated:", similarities);
+        // console.log("Similarities calculated:", similarities);
         const bestMatch = similarities[0];
-        console.log("Best match found:", bestMatch);
+        // console.log("Best match found:", bestMatch);
 
         const similarityThreshold = 0.7;
         let prompt;
@@ -513,11 +515,11 @@ export async function getChatbotResponseExternalCopy(userQuestion: string) {
             //     }
             // });
 
-            console.log('Best match found:', {
-                question: bestMatch.query.question,
-                response: bestMatch.query.response,
-                confidence: Math.round(bestMatch.similarity * 100)
-            });
+            // console.log('Best match found:', {
+            //     question: bestMatch.query.question,
+            //     response: bestMatch.query.response,
+            //     confidence: Math.round(bestMatch.similarity * 100)
+            // });
 
             return {
                 success: true,
@@ -539,7 +541,7 @@ export async function getChatbotResponseExternalCopy(userQuestion: string) {
             //     }
             // });
 
-            console.log('No good match found, using fallback response:', fallbackResponse);
+            // console.log('No good match found, using fallback response:', fallbackResponse);
 
             return {
                 success: true,

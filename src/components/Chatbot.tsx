@@ -20,6 +20,8 @@ export default function Chatbot() {
     const [isTyping, setIsTyping] = useState(false);
     const [showQuickResponses, setShowQuickResponses] = useState(true);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const messageInputRef = useRef<HTMLInputElement>(null);
+    const chatToggleButtonRef = useRef<HTMLButtonElement>(null);
     const [conversationId, setConversationId] = useState<string | null>(null);
 
     const [messages, setMessages] = useState<Message[]>([
@@ -69,7 +71,10 @@ export default function Chatbot() {
 
     // Scroll to bottom function
     const scrollToBottom = () => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        messagesEndRef.current?.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+        });
     }; // Auto-scroll when messages change or chatbot opens
     useEffect(() => {
         if (open) {
@@ -77,8 +82,19 @@ export default function Chatbot() {
         }
     }, [open, messages, isTyping]);
 
+    useEffect(() => {
+        if (open) {
+            messageInputRef.current?.focus();
+        }
+    }, [open]);
+
+    const closeChat = () => {
+        setOpen(false);
+        chatToggleButtonRef.current?.focus();
+    };
+
     const handleSendMessage = async () => {
-        if (inputMessage.trim() === "") return;
+        if (inputMessage.trim() === "" || isTyping) return;
 
         const userMessageText = inputMessage;
         const newMessage: Message = {
@@ -88,7 +104,7 @@ export default function Chatbot() {
             timestamp: new Date(),
         };
 
-        setMessages([...messages, newMessage]);
+        setMessages((previousMessages) => [...previousMessages, newMessage]);
         setInputMessage("");
         setShowQuickResponses(false);
         setIsTyping(true);
@@ -114,11 +130,11 @@ export default function Chatbot() {
             }
 
             setMessages((prev) => [...prev, botResponse]);
-        } catch {
-            // Handle unexpected errors
+        } catch (error) {
+            console.error("Chatbot request failed:", error);
             const errorResponse: Message = {
                 id: messages.length + 2,
-                text: "I'm sorry, I'm experiencing technical difficulties. Please contact our office directly at (02) 987-6543.",
+                text: "I'm sorry, I'm experiencing technical difficulties. Please contact our office directly at (02) 8-693-5661.",
                 isBot: true,
                 timestamp: new Date(),
             };
@@ -129,15 +145,21 @@ export default function Chatbot() {
     };
     const handleQuickResponse = (response: string) => {
         setInputMessage(response);
+        messageInputRef.current?.focus();
     };
 
     return (
         <div className="fixed bottom-5 right-5 z-[9999]">
             {/* Chat Window */}
             {open && (
-                <div className="absolute bottom-16 right-0 w-80 h-[600px] bg-white rounded-lg shadow-2xl border border-gray-400 flex flex-col overflow-hidden mb-2">
+                <div
+                    id="sjsfi-chat-window"
+                    role="region"
+                    aria-labelledby="sjsfi-chat-title"
+                    className="absolute bottom-16 right-0 mb-2 flex h-[min(38rem,75dvh)] w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+                >
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-[#800000] to-red-800 text-white p-3 flex items-center justify-between">
+                    <div className="flex items-center justify-between bg-[#800000] p-3 text-white">
                         <div className="flex items-center space-x-2">
                             <div className="w-10 h-10 rounded-full flex items-center justify-center">
                                 <Image
@@ -149,14 +171,17 @@ export default function Chatbot() {
                                 />
                             </div>
                             <div>
-                                <h3 className="font-medium text-base">SJSFI Assistant</h3>
+                                <h2 id="sjsfi-chat-title" className="font-medium text-base">SJSFI Assistant</h2>
                             </div>
                         </div>
                         <button
-                            onClick={() => setOpen(false)}
-                            className="text-white/80 hover:text-white text-lg"
+                            type="button"
+                            onClick={closeChat}
+                            aria-label="Close SJSFI Assistant"
+                            className="rounded p-2 text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD700]"
                         >
                             <svg
+                                aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="24"
                                 height="24"
@@ -173,7 +198,12 @@ export default function Chatbot() {
                             </svg>
                         </button>
                     </div>
-                    <div className="flex-1 overflow-y-auto p-3 space-y-3 bg-gray-50">
+                    <div
+                        role="log"
+                        aria-live="polite"
+                        aria-relevant="additions"
+                        className="flex-1 space-y-3 overflow-y-auto bg-gray-50 p-3"
+                    >
                         {messages.map((message) => (
                             <div
                                 key={message.id}
@@ -198,7 +228,7 @@ export default function Chatbot() {
                                 </div>
                                 {/* Message Bubble */}
                                 <div
-                                    className={`max-w-xs px-3 py-2 rounded-lg text-sm ${message.isBot
+                                    className={`max-w-xs px-3 py-2 rounded-lg text-base ${message.isBot
                                         ? "bg-white text-black shadow-sm border border-gray-300 rounded-bl-xs mb-1"
                                         : "bg-[#800000] text-white shadow-sm rounded-br-xs"
                                         }`}
@@ -210,7 +240,7 @@ export default function Chatbot() {
 
                         {/* Typing Indicator */}
                         {isTyping && (
-                            <div className="flex items-end justify-start space-x-1">
+                            <div role="status" aria-label="SJSFI Assistant is typing" className="flex items-end justify-start space-x-1">
                                 {/* Bot Avatar */}
                                 <div className="w-8 h-8 rounded-full overflow-hidden border border-gray-200">
                                     <Image
@@ -242,9 +272,10 @@ export default function Chatbot() {
                             <div className="flex flex-wrap gap-1">
                                 {quickResponses.map((response, index) => (
                                     <button
+                                        type="button"
                                         key={index}
                                         onClick={() => handleQuickResponse(response)}
-                                        className="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded-full hover:bg-gray-200 transition-colors"
+                                        className="min-h-10 rounded-full bg-gray-100 px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-200"
                                     >
                                         {response}
                                     </button>
@@ -253,21 +284,35 @@ export default function Chatbot() {
                         </div>
                     )}
                     <div className="p-2 bg-white border-t">
-                        <div className="flex space-x-2 items-center">
+                        <form
+                            className="flex items-center space-x-2"
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                void handleSendMessage();
+                            }}
+                        >
+                            <label className="sr-only" htmlFor="sjsfi-chat-message">
+                                Message SJSFI Assistant
+                            </label>
                             <input
+                                ref={messageInputRef}
+                                id="sjsfi-chat-message"
+                                name="message"
                                 type="text"
                                 value={inputMessage}
                                 onChange={(e) => setInputMessage(e.target.value)}
-                                onKeyUp={(e) => e.key === "Enter" && handleSendMessage()}
-                                placeholder="Type your message..."
-                                className="flex-1 min-w-0 px-3 py-2 text-black border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#800000]/20 focus:border-[#800000]"
+                                autoComplete="off"
+                                placeholder="Type your message…"
+                                className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-base text-black focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20 sm:text-sm"
                             />
                             <button
-                                onClick={handleSendMessage}
-                                disabled={inputMessage.trim() === ""}
-                                className="flex-shrink-0 w-10 h-10 sm:w-auto sm:h-auto sm:px-3 sm:py-2 px-2 py-2 bg-[#800000] text-white rounded-lg hover:bg-red-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+                                type="submit"
+                                aria-label="Send message"
+                                disabled={inputMessage.trim() === "" || isTyping}
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#800000] px-2 py-2 text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-3"
                             >
                                 <svg
+                                    aria-hidden="true"
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="20"
                                     height="20"
@@ -283,19 +328,30 @@ export default function Chatbot() {
                                     <path d="m21.854 2.147-10.94 10.939" />
                                 </svg>
                             </button>
-                        </div>
+                        </form>
                     </div>
                 </div>
             )}
 
             {/* Floating Button */}
             <button
-                onClick={() => setOpen(!open)}
-                className={`bg-gradient-to-r from-[#800000] to-red-800 text-white p-4 rounded-full shadow-[0_0_40px_0_rgba(0,0,0,0.3)] hover:shadow-3xl transform hover:scale-105 transition-all duration-300 ${open ? "rotate-180" : ""
+                ref={chatToggleButtonRef}
+                type="button"
+                onClick={() => {
+                    if (open) {
+                        closeChat();
+                    } else {
+                        setOpen(true);
+                    }
+                }}
+                aria-label={open ? "Close chat assistant" : "Open chat assistant"}
+                aria-expanded={open}
+                aria-controls="sjsfi-chat-window"
+                className={`rounded-full bg-[#800000] p-4 text-white shadow-lg shadow-black/20 transition-[transform,box-shadow,background-color] duration-300 hover:scale-105 hover:bg-[#650000] hover:shadow-xl ${open ? "rotate-180" : ""
                     }`}
             >
                 {open ? (
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <svg aria-hidden="true" className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                         <path
                             fillRule="evenodd"
                             d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
@@ -303,7 +359,7 @@ export default function Chatbot() {
                         />
                     </svg>
                 ) : (
-                    <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <svg aria-hidden="true" className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                         <path
                             fillRule="evenodd"
                             d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
