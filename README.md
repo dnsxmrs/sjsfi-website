@@ -1,38 +1,119 @@
-# SJSFI Website
+# SJSFI Website _(sjsfi-website / sjsfi-website-v2)_
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+The public website for Saint Joseph School of Fairview, built with Next.js.
 
-## Getting Started
+The site shares school information, programs, announcements, news, and career opportunities with the SJSFI community. It uses PostgreSQL for school data and includes a Gemini-powered virtual assistant.
 
-First, run the development server:
+## Table of Contents
+
+- [Background](#background)
+- [Install](#install)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Features](#features)
+- [Deployment](#deployment)
+- [Releases](#releases)
+- [Contributing](#contributing)
+- [License](#license)
+
+## Background
+
+This repository contains the public-facing website for Saint Joseph School of Fairview, Inc. It is built with the Next.js App Router and React, styled with Tailwind CSS, and uses Prisma with PostgreSQL for data-backed features.
+
+## Install
+
+### Requirements
+
+- Node.js 20.19 or newer
+- npm
+- A PostgreSQL database
+
+Clone the repository and move into its directory:
+
+```bash
+git clone https://github.com/dnsxmrs/sjsfi-website.git
+cd sjsfi-website
+```
+
+Create a `.env` file in the project root before installing dependencies. At minimum, set `DATABASE_URL` to a PostgreSQL connection string; Prisma Client is generated during installation.
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
+NEXT_PUBLIC_GEMINI_API_KEY="your-gemini-api-key"
+# Optional; defaults to gemini-3.5-flash-lite
+GEMINI_MODEL="gemini-3.5-flash-lite"
+```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+For a new local development database, apply the Prisma schema:
+
+```bash
+npx prisma db push
+```
+
+Only run `db push` against a database you intend to use for development. The repository does not currently include seed data.
+
+## Usage
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To run a production server locally:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | Yes | PostgreSQL connection used by Prisma and data-backed pages. |
+| `NEXT_PUBLIC_GEMINI_API_KEY` | For chatbot | Gemini API key used by the virtual assistant. Despite the `NEXT_PUBLIC_` prefix, keep this value private and use it only in server-side code. |
+| `GEMINI_MODEL` | No | Gemini model name; defaults to `gemini-3.5-flash-lite`. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Keep credentials in local environment files or your hosting provider’s environment settings. Do not commit `.env` files or real API keys.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Features
 
-## Deploy on Vercel
+- School information, programs, privacy notices, and career pages.
+- Homepage carousel, announcements, and latest news.
+- PostgreSQL-backed school content and page-visit tracking.
+- Gemini-powered school virtual assistant.
+- Database health endpoint at `/api/up`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The project can be deployed to Vercel or another host that supports Next.js. Configure `DATABASE_URL` and, if the virtual assistant is enabled, `NEXT_PUBLIC_GEMINI_API_KEY` in the deployment environment. `GEMINI_MODEL` is optional.
+
+The `vercel-build` script generates Prisma Client and builds the Next.js application. Ensure the configured database is reachable by the deployed application.
+
+## Releases
+
+Release Please manages versions from Conventional Commits pushed to the `feature-1` branch:
+
+- `fix: ...` and `perf: ...` create patch releases.
+- `feat: ...` creates a minor release.
+- A breaking change creates a major release. Mark it with `!` (for example, `feat!: ...`) or add a `BREAKING CHANGE:` footer.
+- Other commit types, such as `docs:` and `chore:`, do not trigger a release unless they include a breaking change.
+
+Release Please opens or updates a release pull request with the version and changelog. Merging that pull request creates the GitHub release and version tag. The website is not published to npm. GitHub Actions must be allowed to create pull requests in the repository settings.
+
+## Contributing
+
+Questions and bug reports can be submitted through the [GitHub issue tracker](https://github.com/dnsxmrs/sjsfi-website/issues). Pull requests are welcome; keep changes focused, describe their user-facing impact, and follow the existing code style. Use Conventional Commits for commit messages so automated releases work correctly. Never include credentials or other secrets in a commit.
+
+## License
+
+This repository is currently **UNLICENSED**; it does not include a license file or grant permission to reuse or redistribute its contents. Copyright remains with the respective rights holders. Contact the repository maintainer for permission.
