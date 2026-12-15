@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.0](https://github.com/dnsxmrs/sjsfi-website/compare/sjsfi-website-v2-v0.2.1...sjsfi-website-v2-v0.3.0) (2026-12-15)
+
+
+### Features
+
+* **Navbar:** add desktop menu close functionality on resize ([c3f8120](https://github.com/dnsxmrs/sjsfi-website/commit/c3f81206bc16577c6e6b86845ba621b4748059c4))
+
+
+### Bug Fixes
+
+* **About:** remove commented-out header for cleaner code ([ef6cc7f](https://github.com/dnsxmrs/sjsfi-website/commit/ef6cc7fc8a77920debcf18315a843e89b24310dc))
+* **ClientCarousel:** improve alt text fallback logic ([93ef257](https://github.com/dnsxmrs/sjsfi-website/commit/93ef2573502d6baf4c2027b9e18415d412731185))
+* comment out admissions notice in footer ([db7c409](https://github.com/dnsxmrs/sjsfi-website/commit/db7c40997dd551f76a691b99eb3f49509513f543))
+* generate production sitemap ([5816ab8](https://github.com/dnsxmrs/sjsfi-website/commit/5816ab81d7abfdc46793b9ce163f681b0065f14f))
+* serve sitemap and robots from Next routes ([7ce0523](https://github.com/dnsxmrs/sjsfi-website/commit/7ce0523b087e382bf52e4ffad2870716a9cdb821))
+
 ## [0.2.1](https://github.com/dnsxmrs/sjsfi-website/compare/sjsfi-website-v2-v0.2.0...sjsfi-website-v2-v0.2.1) (2026-12-10)
 
 
