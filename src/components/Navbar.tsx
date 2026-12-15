@@ -11,6 +11,22 @@ const Navbar = () => {
     const menuButtonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
+        const desktopBreakpoint = window.matchMedia("(min-width: 1120px)");
+        const closeMenuOnDesktop = () => {
+            if (desktopBreakpoint.matches) {
+                setIsMenuOpen(false);
+            }
+        };
+
+        desktopBreakpoint.addEventListener("change", closeMenuOnDesktop);
+        closeMenuOnDesktop();
+
+        return () => {
+            desktopBreakpoint.removeEventListener("change", closeMenuOnDesktop);
+        };
+    }, []);
+
+    useEffect(() => {
         if (!isMenuOpen) {
             return;
         }
@@ -150,7 +166,10 @@ const Navbar = () => {
                     tabIndex={-1}
                     aria-hidden="true"
                     className="fixed inset-0 z-20 bg-black/30 custom-lg:hidden"
-                    onClick={closeMenu}
+                    onClick={() => {
+                        closeMenu();
+                        menuButtonRef.current?.focus();
+                    }}
                 >
                     <span className="sr-only">Close navigation menu</span>
                 </button>
