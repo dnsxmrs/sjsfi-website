@@ -114,33 +114,6 @@ export default function WhatWeOfferPage() {
                                 </div>
                             </div>
                             <div>
-                                <h3 className="font-semibold text-[#800000] text-lg mb-2">Senior High School</h3>
-                                <div className="ml-4 space-y-2">
-                                    <div className="flex items-start">
-                                        <span className="text-[#800000] font-bold mr-3">•</span>
-                                        <span>Grade 11</span>
-                                    </div>
-                                    <div className="flex items-start">
-                                        <span className="text-[#800000] font-bold mr-3">•</span>
-                                        <span>Grade 12</span>
-                                    </div>
-                                    <div className="ml-6 mt-3 space-y-1 text-sm text-gray-600">
-                                        <div className="flex items-start">
-                                            <span className="mr-2">-</span>
-                                            <span>ABM (Accountancy, Business & Management)</span>
-                                        </div>
-                                        <div className="flex items-start">
-                                            <span className="mr-2">-</span>
-                                            <span>GAS (General Academic Strand)</span>
-                                        </div>
-                                        <div className="flex items-start">
-                                            <span className="mr-2">-</span>
-                                            <span>HUMMS (Humanities & Social Sciences)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div>
                                 <h3 className="font-semibold text-[#800000] text-lg mb-2">Inclusive Education</h3>
                                 <div className="ml-4 space-y-2">
                                     <div className="flex items-start">

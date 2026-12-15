@@ -71,8 +71,6 @@ export default function TermsOfServicePage() {
                             <ul className="text-black font-normal text-base md:text-lg pt-2 ml-6 space-y-1 list-disc">
                                 <li>Kindergarten through Elementary Education</li>
                                 <li>Junior High School (Grades 7-10)</li>
-                                <li>Senior High School (Grades 11-12)</li>
-                                <li>Various academic tracks and specialized programs</li>
                                 <li>Extracurricular activities and enrichment programs</li>
                             </ul>
                         </div>
@@ -81,7 +79,6 @@ export default function TermsOfServicePage() {
                             <h3 className="text-[#800000] font-semibold text-xl">Enrollment Requirements</h3>
                             <ul className="text-black font-normal text-base md:text-lg pt-2 ml-6 space-y-1 list-disc">
                                 <li>Completion of required application forms and documentation</li>
-                                <li>Payment of applicable fees and deposits</li>
                                 <li>Compliance with academic and conduct standards</li>
                                 <li>Adherence to school policies and regulations</li>
                                 <li>Consent to data processing and privacy policies</li>
@@ -143,35 +140,6 @@ export default function TermsOfServicePage() {
                                 <li>Participate constructively in school activities</li>
                                 <li>Respect school property and facilities</li>
                                 <li>Comply with health and safety protocols</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Financial Obligations
-                    </h2>
-
-                    <div className="pt-4 space-y-4">
-                        <div>
-                            <h3 className="text-[#800000] font-semibold text-lg">Tuition and Fees</h3>
-                            <ul className="text-black font-normal text-base md:text-lg pt-2 ml-6 space-y-1 list-disc">
-                                <li>Tuition and fees are due according to published payment schedules</li>
-                                <li>Late payment penalties may apply as specified in the enrollment agreement</li>
-                                <li>All financial obligations must be settled before graduation or issuance of credentials</li>
-                                <li>Fee structures may be subject to annual review and adjustment</li>
-                                <li>Refund policies apply as outlined in the student handbook</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 className="text-[#800000] font-semibold text-lg">Payment Methods</h3>
-                            <ul className="text-black font-normal text-base md:text-lg pt-2 ml-6 space-y-1 list-disc">
-                                <li>Payments may be made via cash, check, bank transfer, or approved online methods</li>
-                                <li>Payment confirmations and receipts should be retained for records</li>
-                                <li>Third-party payment services may have additional terms and conditions</li>
-                                <li>Currency conversions (if applicable) are subject to prevailing exchange rates</li>
                             </ul>
                         </div>
                     </div>

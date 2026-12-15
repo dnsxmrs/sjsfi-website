@@ -37,7 +37,6 @@ export default function Chatbot() {
         "Admission Requirements",
         "School Programs",
         "Contact Information",
-        "School Fees",
         "Enrollment Process",
     ];
 

@@ -147,28 +147,6 @@ export default function Josephian() {
                             </p>
                         </div>
 
-                        <div>
-                            <h3 className="text-[#800000] font-semibold text-xl mb-3">
-                                6. Payment of Fees
-                            </h3>
-                            <p className="text-gray-700 mb-3">
-                                After completing the admissions process, pay the tuition fee at the Cashier&apos;s Office to secure enrollment.
-                            </p>
-                            <ul className="ml-6 space-y-2 text-gray-700">
-                                <li className="flex items-start">
-                                    <span className="mr-2">•</span>
-                                    <span><strong>Accepted payments:</strong> Cash, check, and bank transfers</span>
-                                </li>
-                                <li className="flex items-start">
-                                    <span className="mr-2">•</span>
-                                    <span><strong>Installment plans:</strong> Flexible payment options available</span>
-                                </li>
-                                <li className="flex items-start">
-                                    <span className="mr-2">•</span>
-                                    <span><strong>Important:</strong> Pay by the specified deadline to avoid late fees or penalties</span>
-                                </li>
-                            </ul>
-                        </div>
                     </div>
                 </section>
                 <section>
@@ -280,67 +258,6 @@ export default function Josephian() {
                                 </li>
                             </ul>
                         </div>
-                    </div>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Payment Options
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        Parents/Guardians have the option to choose from the following modes of payment:
-                    </p>
-                    <div className="mt-6 space-y-2">
-                        <div className="flex items-start">
-                            <span className="text-[#800000] mr-3">•</span>
-                            <span className="text-gray-700"><strong>Annual Basis:</strong> One-time payment</span>
-                        </div>
-                        <div className="flex items-start">
-                            <span className="text-[#800000] mr-3">•</span>
-                            <span className="text-gray-700"><strong>Semestral Basis:</strong> Upon enrollment + one installment</span>
-                        </div>
-                        <div className="flex items-start">
-                            <span className="text-[#800000] mr-3">•</span>
-                            <span className="text-gray-700"><strong>Quarterly Basis:</strong> Upon enrollment + three installments</span>
-                        </div>
-                        <div className="flex items-start">
-                            <span className="text-[#800000] mr-3">•</span>
-                            <span className="text-gray-700"><strong>Monthly Basis:</strong> Upon enrollment + eight installments</span>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Tuition Discounts
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        Discounts on tuition fees are available when multiple siblings are enrolled,
-                        and they apply to the younger siblings as follows:
-                    </p>
-                    <div className="mt-6 space-y-3">
-                        <div className="flex items-start">
-                            <span className="text-[#800000] font-semibold min-w-[100px]">2nd Child:</span>
-                            <span className="text-gray-700">15% discount</span>
-                        </div>
-                        <div className="flex items-start">
-                            <span className="text-[#800000] font-semibold min-w-[100px]">3rd Child:</span>
-                            <span className="text-gray-700">25% discount</span>
-                        </div>
-                        <div className="flex items-start">
-                            <span className="text-[#800000] font-semibold min-w-[100px]">4th Child:</span>
-                            <span className="text-gray-700">35% discount</span>
-                        </div>
-                        <div className="flex items-start">
-                            <span className="text-[#800000] font-semibold min-w-[100px]">5th Child:</span>
-                            <span className="text-gray-700">50% discount</span>
-                        </div>
-                    </div>
-                    <div className="mt-6 rounded border border-blue-200 bg-blue-50 p-4">
-                        <p className="text-gray-700 text-sm">
-                            <strong>Additional Discounts Available:</strong> Academic Awardee Discount for honor students
-                            and Early Bird Discount for early payment. Please inquire at the Cashier&apos;s Office for more details.
-                        </p>
                     </div>
                 </section>
 
