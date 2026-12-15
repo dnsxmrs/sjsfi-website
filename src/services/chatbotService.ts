@@ -62,7 +62,7 @@ const SYSTEM_INSTRUCTIONS: SystemInstructions = {
         "Direct to contacts if unsure",
     ],
     responseStyle: "Brief and helpful",
-    knowledgeBase: "Saint Joseph School of Fairview Inc. (SJSFI): Phase 8, Atherton, Quezon City, 1121 Metro Manila, sjsfi96@gmail, (02) 8693 5661, Nursery-SHS programs",
+    knowledgeBase: "Saint Joseph School of Fairview Inc. (SJSFI): Phase 8, Atherton, Quezon City, 1121 Metro Manila, sjsfi96@gmail, (02) 8693 5661, preschool, elementary, junior high, and inclusive education programs",
 };
 
 // In-memory storage for conversation histories
@@ -154,14 +154,12 @@ const getMockResponse = (userMessage: string): string => {
         lowerMessage.includes("program") ||
         lowerMessage.includes("course")
     ) {
-        return "We offer Nursery to Senior High School programs.";
+        return "We offer preschool, elementary, junior high, and inclusive education programs.";
     } else if (
         lowerMessage.includes("contact") ||
         lowerMessage.includes("phone")
     ) {
         return "Call us at (02) 8693 5661 or visit us in Fairview, QC.";
-    } else if (lowerMessage.includes("fee") || lowerMessage.includes("tuition")) {
-        return "For fees, please contact our finance office at (02) 8693 5661.";
     } else if (lowerMessage.includes("hello") || lowerMessage.includes("hi")) {
         return "Hello! How can I help you with SJSFI today?";
     } else if (lowerMessage.includes("thank")) {
@@ -193,7 +191,7 @@ SJSFI Details:
 - Location: Phase 8, Atherton, North Fairview, Quezon City, 1121 Metro Manila
 - Phone: (02) 8693 5661
 - Email: sjsfi96@gmail.com
-- Programs: Nursery to Senior High School
+- Programs: Preschool, elementary, junior high, and inclusive education
 
 Your Role:
 - Always assume questions are about SJSFI

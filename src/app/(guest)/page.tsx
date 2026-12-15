@@ -12,7 +12,7 @@ export const metadata = {
   title: {
     absolute: "Saint Joseph School of Fairview Inc. (SJSFI) | Home",
   },
-  description: "Saint Joseph School of Fairview Inc. - Excellence in education since 1996. Offering quality education from Preschool to Senior High School in Quezon City.",
+  description: "Saint Joseph School of Fairview Inc. - Excellence in education since 1996. Offering quality education from Preschool through Junior High School in Quezon City.",
 };
 
 export default async function Home() {

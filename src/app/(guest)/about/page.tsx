@@ -39,7 +39,7 @@ const storyMilestones = [
         year: "Today",
         title: "Learning for every stage",
         description:
-            "SJSFI provides Preschool, Elementary, Junior and Senior High School, and Inclusive Education, serving learners and the wider community.",
+            "SJSFI provides Preschool, Elementary, Junior High School, and Inclusive Education, serving learners and the wider community.",
     },
 ];
 
