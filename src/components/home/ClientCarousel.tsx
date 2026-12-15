@@ -112,7 +112,7 @@ export default function ClientCarousel({ slides }: ClientCarouselProps) {
                     >
                         <Image
                             src={slide.imageUrl}
-                            alt={slide.altText ?? slide.title}
+                            alt={slide.altText || slide.title}
                             fill
                             className="object-cover"
                             priority={index === 0}
