@@ -155,10 +155,10 @@ export default function Chatbot() {
                     id="sjsfi-chat-window"
                     role="region"
                     aria-labelledby="sjsfi-chat-title"
-                    className="absolute bottom-16 right-0 mb-2 flex h-[min(38rem,75dvh)] w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl"
+                    className="absolute bottom-16 right-0 mb-2 flex h-[min(38rem,75dvh)] w-[min(22rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-slate-950/20"
                 >
                     {/* Header */}
-                    <div className="flex items-center justify-between bg-[#800000] p-3 text-white">
+                    <div className="flex items-center justify-between bg-[#800000] px-4 py-3 text-white">
                         <div className="flex items-center space-x-2">
                             <div className="w-10 h-10 rounded-full flex items-center justify-center">
                                 <Image
@@ -170,14 +170,19 @@ export default function Chatbot() {
                                 />
                             </div>
                             <div>
-                                <h2 id="sjsfi-chat-title" className="font-medium text-base">SJSFI Assistant</h2>
+                                <h2 id="sjsfi-chat-title" className="font-semibold text-base">
+                                    SJSFI Assistant
+                                </h2>
+                                <p className="mt-0.5 text-xs text-white/75">
+                                    Here to help with school inquiries
+                                </p>
                             </div>
                         </div>
                         <button
                             type="button"
                             onClick={closeChat}
                             aria-label="Close SJSFI Assistant"
-                            className="rounded p-2 text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD700]"
+                            className="rounded-full bg-white/10 p-2 text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFD700]"
                         >
                             <svg
                                 aria-hidden="true"
@@ -201,36 +206,34 @@ export default function Chatbot() {
                         role="log"
                         aria-live="polite"
                         aria-relevant="additions"
-                        className="flex-1 space-y-3 overflow-y-auto bg-gray-50 p-3"
+                        className="flex-1 space-y-4 overflow-y-auto bg-stone-50 p-4"
                     >
                         {messages.map((message) => (
                             <div
                                 key={message.id}
-                                className={`flex items-end ${message.isBot
-                                    ? "justify-start space-x-1"
-                                    : "justify-start space-x-reverse flex-row-reverse"
-                                    }`}
+                                className={`flex items-end gap-2 ${
+                                    message.isBot ? "justify-start" : "justify-end"
+                                }`}
                             >
                                 {/* Avatar */}
-                                <div className="">
-                                    {message.isBot ? (
-                                        <div className="w-8 h-8 rounded-full overflow-hidden border border-gray-200">
-                                            <Image
-                                                src="/assets/school-logo.webp"
-                                                alt="SJSFI Bot"
-                                                width={32}
-                                                height={32}
-                                                className="w-full h-full object-cover"
-                                            />
-                                        </div>
-                                    ) : null}
-                                </div>
+                                {message.isBot && (
+                                    <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-stone-200">
+                                        <Image
+                                            src="/assets/school-logo.webp"
+                                            alt="SJSFI Bot"
+                                            width={32}
+                                            height={32}
+                                            className="h-full w-full object-cover"
+                                        />
+                                    </div>
+                                )}
                                 {/* Message Bubble */}
                                 <div
-                                    className={`max-w-xs px-3 py-2 rounded-lg text-base ${message.isBot
-                                        ? "bg-white text-black shadow-sm border border-gray-300 rounded-bl-xs mb-1"
-                                        : "bg-[#800000] text-white shadow-sm rounded-br-xs"
-                                        }`}
+                                    className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                                        message.isBot
+                                            ? "mb-1 rounded-bl-sm bg-white text-stone-800 shadow-sm"
+                                            : "rounded-br-sm bg-[#800000] text-white shadow-sm"
+                                    }`}
                                 >
                                     {message.isBot ? formatMessage(message.text) : message.text}
                                 </div>
@@ -239,19 +242,23 @@ export default function Chatbot() {
 
                         {/* Typing Indicator */}
                         {isTyping && (
-                            <div role="status" aria-label="SJSFI Assistant is typing" className="flex items-end justify-start space-x-1">
+                            <div
+                                role="status"
+                                aria-label="SJSFI Assistant is typing"
+                                className="flex items-end gap-2"
+                            >
                                 {/* Bot Avatar */}
-                                <div className="w-8 h-8 rounded-full overflow-hidden border border-gray-200">
+                                <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-stone-200">
                                     <Image
                                         src="/assets/school-logo.webp"
                                         alt="SJSFI Bot"
                                         width={32}
                                         height={32}
-                                        className="w-full h-full object-cover"
+                                        className="h-full w-full object-cover"
                                     />
                                 </div>
                                 {/* Typing Animation */}
-                                <div className="bg-white text-black shadow-sm border border-gray-300 rounded-lg rounded-bl-sm px-4 py-3">
+                                <div className="rounded-2xl rounded-bl-sm bg-white px-4 py-3 text-stone-800 shadow-sm">
                                     <div className="flex items-center space-x-1">
                                         <div className="typing-indicator">
                                             <span></span>
@@ -267,14 +274,14 @@ export default function Chatbot() {
                         <div ref={messagesEndRef} />
                     </div>
                     {showQuickResponses && (
-                        <div className="px-4 py-2 bg-white border-t">
-                            <div className="flex flex-wrap gap-1">
+                        <div className="bg-white px-4 py-3">
+                            <div className="flex flex-wrap gap-2">
                                 {quickResponses.map((response, index) => (
                                     <button
                                         type="button"
                                         key={index}
                                         onClick={() => handleQuickResponse(response)}
-                                        className="min-h-10 rounded-full bg-gray-100 px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-200"
+                                        className="min-h-10 rounded-full bg-stone-100 px-3 py-2 text-sm text-stone-700 transition-colors hover:bg-[#800000]/10 hover:text-[#800000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800000]"
                                     >
                                         {response}
                                     </button>
@@ -282,9 +289,9 @@ export default function Chatbot() {
                             </div>
                         </div>
                     )}
-                    <div className="p-2 bg-white border-t">
+                    <div className="bg-white px-3 pb-3 pt-2">
                         <form
-                            className="flex items-center space-x-2"
+                            className="flex items-center gap-2"
                             onSubmit={(event) => {
                                 event.preventDefault();
                                 void handleSendMessage();
@@ -302,13 +309,13 @@ export default function Chatbot() {
                                 onChange={(e) => setInputMessage(e.target.value)}
                                 autoComplete="off"
                                 placeholder="Type your message…"
-                                className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2 text-base text-black focus:border-[#800000] focus:outline-none focus:ring-2 focus:ring-[#800000]/20 sm:text-sm"
+                                className="min-h-11 min-w-0 flex-1 rounded-full border border-transparent bg-stone-100 px-4 py-2 text-base text-stone-900 placeholder:text-stone-500 focus:border-[#800000]/20 focus:outline-none focus:ring-2 focus:ring-[#800000]/30 sm:text-sm"
                             />
                             <button
                                 type="submit"
                                 aria-label="Send message"
                                 disabled={inputMessage.trim() === "" || isTyping}
-                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#800000] px-2 py-2 text-white transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-3"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#800000] text-white transition-colors hover:bg-[#650000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#800000] disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <svg
                                     aria-hidden="true"
