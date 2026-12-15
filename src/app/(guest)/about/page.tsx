@@ -238,10 +238,6 @@ export default function About() {
                                 </h2>
                             </div>
                             <div>
-                                {/* <h3 className="text-lg font-semibold text-stone-900 md:text-xl">
-                                    Nurturing excellence and fostering lifelong learners
-                                </h3> */}
-                                {/* add mt-3 below when adding header*/}
                                 <p className="text-base leading-relaxed text-stone-700">
                                     At SJSFI, we believe education is a transformative journey
                                     that empowers students to reach their potential and make a
