@@ -56,7 +56,7 @@ export default function ClientCarousel({ slides }: ClientCarouselProps) {
                         Saint Joseph School of Fairview, Inc.
                     </p>
                     <h1 id="school-welcome-title" className="max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
-                        Welcome to SJSFI
+                        Saint Joseph School of Fairview Inc.
                     </h1>
                     <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">
                         Explore our academic programs and find the information you need to join the Josephian community.
@@ -121,15 +121,9 @@ export default function ClientCarousel({ slides }: ClientCarouselProps) {
                         <div className="absolute inset-0 bg-black opacity-60"></div>
                         <div className="absolute inset-x-0 bottom-15 flex flex-col text-left z-10 px-4 py-8 md:px-12 md:py-16 lg:px-20">
                             <div className="max-w-4xl">
-                                {index === 0 ? (
-                                    <h1 className="mb-2 text-2xl font-semibold text-[#FFD700] drop-shadow-lg sm:text-3xl md:mb-4 md:text-5xl">
-                                        {slide.title}
-                                    </h1>
-                                ) : (
-                                    <h2 className="mb-2 text-2xl font-semibold text-[#FFD700] drop-shadow-lg sm:text-3xl md:mb-4 md:text-5xl">
-                                        {slide.title}
-                                    </h2>
-                                )}
+                                <h2 className="mb-2 text-xl font-semibold text-[#FFD700] drop-shadow-lg sm:text-2xl md:mb-4 md:text-4xl">
+                                    {slide.title}
+                                </h2>
                                 <p className="text-sm sm:text-base md:text-lg font-normal drop-shadow-md text-white">
                                     {slide.description}
                                 </p>
