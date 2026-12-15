@@ -1,5 +1,5 @@
 export const metadata = {
-    title: "About SJSFI",
+    title: "About",
     description: "Learn about Saint Joseph School of Fairview, its history, mission, vision, and Josephian values.",
 };
 
