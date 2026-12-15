@@ -5,7 +5,9 @@ import CallToAction from '@/components/home/CallToAction';
 import SocialMedia from '@/components/home/SocialMedia';
 
 export const metadata = {
-  title: "Home",
+  title: {
+    absolute: "Saint Joseph School of Fairview Inc. (SJSFI) | Home",
+  },
   description: "Saint Joseph School of Fairview Inc. - Excellence in education since 1996. Offering quality education from Preschool to Senior High School in Quezon City.",
 };
 
