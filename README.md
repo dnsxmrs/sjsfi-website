@@ -40,7 +40,6 @@ Create a `.env` file in the project root before installing dependencies. At mini
 ```env
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
 NEXT_PUBLIC_GEMINI_API_KEY="your-gemini-api-key"
-# Optional; defaults to gemini-3.5-flash-lite
 GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
 
@@ -81,7 +80,7 @@ npm start
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | PostgreSQL connection used by Prisma and data-backed pages. |
 | `NEXT_PUBLIC_GEMINI_API_KEY` | For chatbot | Gemini API key used by the virtual assistant. Despite the `NEXT_PUBLIC_` prefix, keep this value private and use it only in server-side code. |
-| `GEMINI_MODEL` | No | Gemini model name; defaults to `gemini-3.5-flash-lite`. |
+| `GEMINI_MODEL` | For chatbot | Gemini model name used by the virtual assistant. Set it in the environment; there is no code fallback. |
 
 Keep credentials in local environment files or your hosting provider’s environment settings. Do not commit `.env` files or real API keys.
 
@@ -95,7 +94,7 @@ Keep credentials in local environment files or your hosting provider’s environ
 
 ## Deployment
 
-The project can be deployed to Vercel or another host that supports Next.js. Configure `DATABASE_URL` and, if the virtual assistant is enabled, `NEXT_PUBLIC_GEMINI_API_KEY` in the deployment environment. `GEMINI_MODEL` is optional.
+The project can be deployed to Vercel or another host that supports Next.js. Configure `DATABASE_URL` and, if the virtual assistant is enabled, both `NEXT_PUBLIC_GEMINI_API_KEY` and `GEMINI_MODEL` in the deployment environment.
 
 The `vercel-build` script generates Prisma Client and builds the Next.js application. Ensure the configured database is reachable by the deployed application.
 

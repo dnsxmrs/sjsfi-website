@@ -176,6 +176,11 @@ const getGeminiResponse = async (
     userMessage: string,
     conversationId?: string
 ): Promise<string> => {
+    const geminiModel = process.env.GEMINI_MODEL?.trim();
+    if (!geminiModel) {
+        throw new Error("GEMINI_MODEL environment variable is required");
+    }
+
     try {
         const GEMINI_API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
         if (!GEMINI_API_KEY) throw new Error("Gemini API key not found");
@@ -199,8 +204,6 @@ Your Role:
 - Provide accurate information about the school
 - If you don't know something specific, direct them to contact the school
 - Keep responses concise and friendly`;
-
-        const geminiModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"; // Use environment variable or default
 
         // Use the specified Gemini model with system instruction
         const model = genAI.getGenerativeModel({
