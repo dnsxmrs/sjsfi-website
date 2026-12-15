@@ -1,8 +1,12 @@
 import AIGeneratedWarning from "@/components/AIGeneratedWarning";
 import { getVacancies } from "../../_actions/careers";
 import { Globe } from "lucide-react";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata = {
+    alternates: {
+        canonical: canonicalUrl("/careers"),
+    },
     title: "Careers",
     description:
         "Explore career opportunities at Saint Joseph School of Fairview Inc. and join our dedicated team.",

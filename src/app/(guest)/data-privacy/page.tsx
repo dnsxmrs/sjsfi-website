@@ -1,6 +1,10 @@
 import AIGeneratedWarning from "../../../components/AIGeneratedWarning";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata = {
+    alternates: {
+        canonical: canonicalUrl("/data-privacy"),
+    },
     title: "Data Privacy Notice",
     description: "Data Privacy Notice of Saint Joseph School of Fairview Inc. in compliance with Republic Act No. 10173 (Data Privacy Act of 2012).",
 };

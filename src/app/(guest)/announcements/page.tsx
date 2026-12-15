@@ -1,6 +1,10 @@
 import SchoolUpdatesEmptyState from "@/components/SchoolUpdatesEmptyState";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata = {
+    alternates: {
+        canonical: canonicalUrl("/announcements"),
+    },
     title: "Announcements",
     description: "Stay updated with the latest announcements and advisories from Saint Joseph School of Fairview Inc. Important news and updates for students, parents, and staff."
 };

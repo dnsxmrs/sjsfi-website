@@ -1,6 +1,10 @@
 import AIGeneratedWarning from "../../../components/AIGeneratedWarning";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata = {
+    alternates: {
+        canonical: canonicalUrl("/terms-of-service"),
+    },
     title: "Terms of Service",
     description: "Terms governing use of the Saint Joseph School of Fairview Inc. website and services.",
 };

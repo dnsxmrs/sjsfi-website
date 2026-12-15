@@ -3,8 +3,12 @@ import Announcements from '@/components/home/Announcements';
 import LatestNews from '@/components/home/LatestNews';
 import CallToAction from '@/components/home/CallToAction';
 import SocialMedia from '@/components/home/SocialMedia';
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata = {
+  alternates: {
+    canonical: canonicalUrl("/"),
+  },
   title: {
     absolute: "Saint Joseph School of Fairview Inc. (SJSFI) | Home",
   },

@@ -1,6 +1,10 @@
 import AIGeneratedWarning from "../../../components/AIGeneratedWarning";
+import { canonicalUrl } from "@/lib/seo";
 
 export const metadata = {
+    alternates: {
+        canonical: canonicalUrl("/privacy-policy"),
+    },
     title: "Privacy Policy",
     description: "Privacy Policy of Saint Joseph School of Fairview Inc. outlining our commitment to protecting your privacy and personal information.",
 };
