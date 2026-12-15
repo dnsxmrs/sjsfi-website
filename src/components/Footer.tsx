@@ -95,7 +95,7 @@ const Footer = () => {
                     <div>
                         <h4 className="font-poppins font-semibold text-base mb-4">Important Notices</h4>
                         <div className="space-y-3 text-sm">
-                            <div className="rounded border border-white/15 bg-white/10 p-3">
+                            {/* <div className="rounded border border-white/15 bg-white/10 p-3">
                                 <p className="font-medium text-yellow-300">Admissions</p>
                                 <p className="mt-1 font-light text-xs">Explore enrollment information for prospective Josephians.</p>
                                 <Link
@@ -104,7 +104,7 @@ const Footer = () => {
                                 >
                                     Admission details
                                 </Link>
-                            </div>
+                            </div> */}
                             <div className="space-y-2">
                                 <Link href="/privacy-policy" className="block font-light text-sm hover:text-yellow-300 transition-colors">
                                     Privacy Policy

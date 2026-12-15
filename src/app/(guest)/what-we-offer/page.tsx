@@ -1,4 +1,9 @@
+import { canonicalUrl } from "@/lib/seo";
+
 export const metadata = {
+    alternates: {
+        canonical: canonicalUrl("/what-we-offer"),
+    },
     title: "What We Offer",
     description: "Explore Saint Joseph School of Fairview's academic programs, curriculum, and learning opportunities.",
 };

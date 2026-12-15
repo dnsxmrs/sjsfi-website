@@ -1,4 +1,9 @@
+import { canonicalUrl } from "@/lib/seo";
+
 export const metadata = {
+    alternates: {
+        canonical: canonicalUrl("/be-a-josephian"),
+    },
     title: "Be a Josephian",
     description:
         "Learn how to become a Josephian at Saint Joseph School of Fairview Inc.",

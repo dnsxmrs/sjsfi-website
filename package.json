@@ -5,12 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "next-sitemap",
     "start": "next start",
     "lint": "next lint",
     "prisma": "prisma",
     "postinstall": "prisma generate",
-    "vercel-build": "prisma generate && next build && next-sitemap"
+    "vercel-build": "prisma generate && next build"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -21,7 +20,6 @@
     "dotenv": "^17.2.3",
     "lucide-react": "^0.511.0",
     "next": "15.2.8",
-    "next-sitemap": "^4.2.3",
     "pg": "^8.17.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
