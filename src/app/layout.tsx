@@ -3,6 +3,7 @@ import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { canonicalUrl, siteUrl } from "@/lib/seo";
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -12,7 +13,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sjsfi.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Saint Joseph School of Fairview Inc.",
     template: "%s | SJSFI",
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Saint Joseph School of Fairview Inc.",
     description: "Official website of Saint Joseph School of Fairview Inc. in North Fairview, Quezon City.",
-    url: "https://sjsfi.vercel.app",
+    url: siteUrl,
     siteName: "Saint Joseph School of Fairview Inc.",
     images: [
       {
@@ -49,7 +50,7 @@ export default function RootLayout({
     "@type": "WebSite",
     name: "Saint Joseph School of Fairview Inc.",
     alternateName: ["SJSFI", "Saint Joseph School of Fairview"],
-    url: "https://sjsfi.vercel.app/",
+    url: canonicalUrl("/"),
   };
 
   return (
