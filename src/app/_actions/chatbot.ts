@@ -14,6 +14,14 @@ export async function getChatbotResponseAction(
     customConfig?: Partial<ChatbotConfig>,
     conversationId?: string
 ): Promise<ChatbotActionResponse> {
+    if (process.env.CHATBOT_ENABLED?.trim().toLowerCase() !== "true") {
+        return {
+            success: false,
+            message: 'The virtual assistant is temporarily unavailable. Please contact the school directly.',
+            error: 'Chatbot is disabled',
+        };
+    }
+
     try {
         const response = await getChatbotResponse(userMessage, customConfig, conversationId);
         return response;

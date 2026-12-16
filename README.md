@@ -42,6 +42,7 @@ DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
 NEXT_PUBLIC_GEMINI_API_KEY="your-gemini-api-key"
 GEMINI_MODEL="gemini-3.5-flash-lite"
 GEMINI_EMBEDDING_MODEL="gemini-embedding-001"
+CHATBOT_ENABLED="false"
 ```
 
 Install dependencies:
@@ -80,9 +81,10 @@ npm start
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | PostgreSQL connection used by Prisma and data-backed pages. |
-| `NEXT_PUBLIC_GEMINI_API_KEY` | For chatbot | Gemini API key used by the virtual assistant. Despite the `NEXT_PUBLIC_` prefix, keep this value private and use it only in server-side code. |
-| `GEMINI_MODEL` | For chatbot | Gemini model name used by the virtual assistant. Set it in the environment; there is no code fallback. |
-| `GEMINI_EMBEDDING_MODEL` | For chatbot | Gemini embedding model used for vector similarity search. Set it in the environment; there is no code fallback. |
+| `CHATBOT_ENABLED` | Optional | Set to `true` to render the chatbot and allow its server action. Unset or `false` disables both. Keep disabled until an appropriate provider is selected for this school audience. |
+| `NEXT_PUBLIC_GEMINI_API_KEY` | Only if chatbot is enabled | Gemini API key used by the legacy virtual assistant integration. Despite the `NEXT_PUBLIC_` prefix, keep this value private and use it only in server-side code. |
+| `GEMINI_MODEL` | Only if chatbot is enabled | Gemini model name used by the legacy virtual assistant integration. |
+| `GEMINI_EMBEDDING_MODEL` | Only if chatbot is enabled | Gemini embedding model used for vector similarity search. |
 
 Keep credentials in local environment files or your hosting provider’s environment settings. Do not commit `.env` files or real API keys.
 
@@ -96,7 +98,7 @@ Keep credentials in local environment files or your hosting provider’s environ
 
 ## Deployment
 
-The project can be deployed to Vercel or another host that supports Next.js. Configure `DATABASE_URL` and, if the virtual assistant is enabled, `NEXT_PUBLIC_GEMINI_API_KEY`, `GEMINI_MODEL`, and `GEMINI_EMBEDDING_MODEL` in the deployment environment.
+The project can be deployed to Vercel or another host that supports Next.js. Configure `DATABASE_URL` in the deployment environment. The chatbot is disabled unless `CHATBOT_ENABLED=true`; keep it disabled until the provider and data-handling arrangements have been reviewed for the school audience. If it is later enabled, the corresponding AI credentials and model names must also be configured.
 
 The `vercel-build` script generates Prisma Client and builds the Next.js application. Ensure the configured database is reachable by the deployed application.
 
