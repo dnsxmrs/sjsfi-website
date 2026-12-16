@@ -176,6 +176,11 @@ const getGeminiResponse = async (
     userMessage: string,
     conversationId?: string
 ): Promise<string> => {
+    const geminiModel = process.env.GEMINI_MODEL?.trim();
+    if (!geminiModel) {
+        throw new Error("GEMINI_MODEL environment variable is required");
+    }
+
     try {
         const GEMINI_API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
         if (!GEMINI_API_KEY) throw new Error("Gemini API key not found");
@@ -199,8 +204,6 @@ Your Role:
 - Provide accurate information about the school
 - If you don't know something specific, direct them to contact the school
 - Keep responses concise and friendly`;
-
-        const geminiModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"; // Use environment variable or default
 
         // Use the specified Gemini model with system instruction
         const model = genAI.getGenerativeModel({
@@ -370,7 +373,7 @@ export const getChatbotResponse = async (
 
 //         // Generate embedding for the question
 //         const embedding = await generateEmbeddingExternalCopy(data.question);
-//         const embeddingModel = "text-embedding-004"; // Gemini's embedding model
+//         const embeddingModel = process.env.GEMINI_EMBEDDING_MODEL?.trim();
 //         const embeddingDimensions = embedding.length;
 
 //         // Debug UTC time creation
@@ -437,26 +440,27 @@ export const getChatbotResponse = async (
 
 // Generate embedding for text using Gemini AI
 async function generateEmbeddingExternalCopy(text: string): Promise<number[]> {
-    try {
-        const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
-        if (!apiKey) throw new Error('GEMINI_API_KEY not found');
-
-        // FIXED: Use GoogleGenerativeAI
-        const genAI = new GoogleGenerativeAI(apiKey);
-        const model = genAI.getGenerativeModel({ model: "text-embedding-004" });
-
-        const result = await model.embedContent(text);
-        const embedding = result.embedding;
-
-        if (embedding && embedding.values) {
-            return embedding.values;
-        } else {
-            throw new Error('Invalid embedding response');
-        }
-    } catch (error) {
-        console.error('Error generating embedding:', error);
-        return new Array(768).fill(0); // This is why you were getting 0 similarity
+    const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY?.trim();
+    if (!apiKey) {
+        throw new Error("NEXT_PUBLIC_GEMINI_API_KEY environment variable is required");
     }
+
+    const embeddingModel = process.env.GEMINI_EMBEDDING_MODEL?.trim();
+    if (!embeddingModel) {
+        throw new Error("GEMINI_EMBEDDING_MODEL environment variable is required");
+    }
+
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ model: embeddingModel });
+    const result = await model.embedContent(text);
+    const embedding = result.embedding;
+
+    if (!embedding?.values?.length) {
+        console.error(`Gemini returned an invalid embedding for model "${embeddingModel}":`, embedding);
+        throw new Error(`Gemini returned an invalid embedding for model "${embeddingModel}"`);
+    }
+
+    return embedding.values;
 }
 
 // Calculate cosine similarity between two vectors

@@ -13,7 +13,7 @@ export default function SiteChrome({
       <Navbar />
       {children}
       <PageVisitTracker />
-      <Chatbot />
+      {process.env.CHATBOT_ENABLED?.trim().toLowerCase() === "true" && <Chatbot />}
       <Footer />
     </div>
   );
