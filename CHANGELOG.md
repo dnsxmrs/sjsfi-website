@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.0.0](https://github.com/dnsxmrs/sjsfi-website/compare/sjsfi-website-v2-v0.3.0...sjsfi-website-v2-v1.0.0) (2026-12-16)
+
+
+### Features
+
+* refresh Be a Josephian page ([10a8fe2](https://github.com/dnsxmrs/sjsfi-website/commit/10a8fe242b623cad0daa8d5fb7436ecce0531c86))
+* refresh careers page design ([8c1e2b5](https://github.com/dnsxmrs/sjsfi-website/commit/8c1e2b58f90bd892b0132fadfd88b24092a16789))
+* refresh what we offer page ([0fce8bc](https://github.com/dnsxmrs/sjsfi-website/commit/0fce8bc4ce5248f22917590ac405482428ca42c6))
+
+
+### Bug Fixes
+
+* improve environment variable handling for embedding model and API key ([ffc3753](https://github.com/dnsxmrs/sjsfi-website/commit/ffc3753a311044034b21d3be5272307fd733f247))
+* keep chatbot disabled pending provider review ([d138dae](https://github.com/dnsxmrs/sjsfi-website/commit/d138dae590a696fbf1df806352b3587d2240675f))
+* require chatbot model from environment ([21c89b3](https://github.com/dnsxmrs/sjsfi-website/commit/21c89b35cd2d515502e0c08a755640c86c83c0d2))
+
+
+### Miscellaneous Chores
+
+* prepare 1.0.0 release ([13bff46](https://github.com/dnsxmrs/sjsfi-website/commit/13bff46dcd487bf863fc952e5f9cb419a00b199f))
+
 ## [0.3.0](https://github.com/dnsxmrs/sjsfi-website/compare/sjsfi-website-v2-v0.2.1...sjsfi-website-v2-v0.3.0) (2026-12-15)
 
 
