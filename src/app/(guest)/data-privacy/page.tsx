@@ -1,4 +1,4 @@
-import AIGeneratedWarning from "../../../components/AIGeneratedWarning";
+import Link from "next/link";
 import { canonicalUrl } from "@/lib/seo";
 
 export const metadata = {
@@ -6,234 +6,155 @@ export const metadata = {
         canonical: canonicalUrl("/data-privacy"),
     },
     title: "Data Privacy Notice",
-    description: "Data Privacy Notice of Saint Joseph School of Fairview Inc. in compliance with Republic Act No. 10173 (Data Privacy Act of 2012).",
+    description: "A website-specific data privacy notice for SJSFI under the Philippine Data Privacy Act.",
 };
+
+const updatedAt = "2026-12-16";
 
 export default function DataPrivacyPage() {
     return (
         <div className="content-page content-page--prose">
-            <AIGeneratedWarning />
             <div className="content-page__sections">
-                <section>
-                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">
-                        Data Privacy Notice
-                    </h1>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        This Data Privacy Notice is issued by Saint Joseph School of Fairview Inc. (SJSFI) in compliance with
-                        Republic Act No. 10173, also known as the Data Privacy Act of 2012, and its Implementing Rules and Regulations.
-                        This notice explains how we collect, use, store, and protect your personal information.
-                    </p>                    <p className="text-black font-semibold text-base md:text-lg pt-4">
-                        Effective Date: January 1, 2025
+                <section className="space-y-4">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-[#800000]">Legal</p>
+                    <h1 className="text-[#800000] font-semibold text-3xl md:text-4xl">Data Privacy Notice</h1>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        This notice describes personal data processing on the public Saint Joseph School of Fairview Inc. (SJSFI)
+                        website under Republic Act No. 10173, the Data Privacy Act of 2012, and its Implementing Rules and
+                        Regulations. It is limited to this website; separate school and portal services may require separate
+                        notices. Read the{" "}
+                        <a className="underline underline-offset-2" href="https://privacy.gov.ph/data-privacy-act/">
+                            Data Privacy Act
+                        </a>{" "}
+                        on the National Privacy Commission website.
+                    </p>
+                    <p className="text-black font-normal text-sm md:text-base">
+                        Effective date: <time dateTime={updatedAt}>December 16, 2026</time>
                     </p>
                 </section>
 
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Data Controller Information
-                    </h2>
-                    <div className="text-black font-normal text-base md:text-lg pt-4 space-y-2">
+                <section className="space-y-4">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">Personal Information Controller</h2>
+                    <div className="space-y-2 text-black font-normal text-base md:text-lg">
                         <p><strong>Organization:</strong> Saint Joseph School of Fairview Inc.</p>
                         <p><strong>Address:</strong> Phase 8, Atherton, Quezon City, 1121 Metro Manila</p>
-                        <p><strong>Contact Number:</strong> (02) 8-693-5661</p>
-                        <p><strong>Email:</strong> sjsfi96@gmail.com</p>
-                        <p><strong>Data Protection Officer:</strong> School Administrator</p>
+                        <p><strong>Telephone:</strong> (02) 8-693-5661</p>
+                        <p><strong>Email:</strong> <a className="underline underline-offset-2" href="mailto:sjsfi96@gmail.com">sjsfi96@gmail.com</a></p>
                     </div>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        For a privacy request, email the school with the subject &ldquo;Data Privacy Request&rdquo; or call and
+                        ask to be referred to the person responsible for privacy matters.
+                    </p>
                 </section>
 
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Personal Information We Collect
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        SJSFI collects and processes the following types of personal information:
-                    </p>
-
-                    <div className="pt-4 space-y-4">
-                        <div>
-                            <h3 className="text-[#800000] font-semibold text-lg">Students:</h3>
-                            <ul className="text-black font-normal text-base md:text-lg ml-6 mt-2 space-y-1 list-disc">
-                                <li>Full name, date of birth, and place of birth</li>
-                                <li>Contact information (address, phone numbers, email)</li>
-                                <li>Educational records and academic performance</li>
-                                <li>Disciplinary records and behavioral assessments</li>
-                                <li>Medical information and emergency contact details</li>
-                                <li>Financial information related to tuition and fees</li>
-                                <li>Photographs and videos for school activities</li>
-                                <li>Biometric data (if applicable for security purposes)</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 className="text-[#800000] font-semibold text-lg">Parents/Guardians:</h3>
-                            <ul className="text-black font-normal text-base md:text-lg ml-6 mt-2 space-y-1 list-disc">
-                                <li>Full name and relationship to student</li>
-                                <li>Contact information and employment details</li>
-                                <li>Financial information for billing purposes</li>
-                                <li>Communication records with the school</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 className="text-[#800000] font-semibold text-lg">Employees and Applicants:</h3>
-                            <ul className="text-black font-normal text-base md:text-lg ml-6 mt-2 space-y-1 list-disc">
-                                <li>Personal and contact information</li>
-                                <li>Educational background and work experience</li>
-                                <li>Employment records and performance evaluations</li>
-                                <li>Government-issued identification numbers</li>
-                                <li>Payroll and benefits information</li>
-                                <li>Background check results and references</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h3 className="text-[#800000] font-semibold text-lg">Website Visitors:</h3>
-                            <ul className="text-black font-normal text-base md:text-lg ml-6 mt-2 space-y-1 list-disc">
-                                <li>IP addresses and browser information</li>
-                                <li>Website usage data and preferences</li>
-                                <li>Information submitted through contact forms</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Purpose of Data Collection
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        We collect and process personal information for the following legitimate purposes:
-                    </p>
-                    <ul className="text-black font-normal text-base md:text-lg pt-4 ml-6 space-y-2 list-disc">
-                        <li>Student enrollment, admission, and academic record management</li>
-                        <li>Provision of educational services and extracurricular activities</li>
-                        <li>Communication with students, parents, and guardians</li>
-                        <li>Health and safety monitoring and emergency response</li>
-                        <li>Financial transactions and billing</li>
-                        <li>Compliance with DepEd, CHED, and other regulatory requirements</li>
-                        <li>Employment and human resource management</li>
-                        <li>School security and campus safety</li>
-                        <li>Research and statistical analysis for educational improvement</li>
-                        <li>Alumni relations and institutional advancement</li>
+                <section className="space-y-4">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">Data processed on this website</h2>
+                    <ul className="ml-6 list-disc space-y-2 text-black font-normal text-base md:text-lg">
+                        <li>
+                            <strong>Visit totals:</strong> page label, date, and aggregate count. The website database does not
+                            attach a visitor name or account to these totals.
+                        </li>
+                        <li>
+                            <strong>Performance information:</strong> Vercel Speed Insights may process page route, performance,
+                            and device or technical context.
+                        </li>
+                        <li>
+                            <strong>Direct inquiries:</strong> information included in emails or calls that a person chooses to
+                            send to the school.
+                        </li>
+                        <li>
+                            <strong>Historical chatbot records:</strong> messages, generated replies, matched knowledge-base
+                            record, confidence score, and creation date. The chatbot is now disabled; earlier database records
+                            may remain.
+                        </li>
+                        <li>
+                            <strong>Service-provider logs:</strong> the hosting and external services may process IP address,
+                            request, device, or diagnostic data as part of delivering or securing their services.
+                        </li>
                     </ul>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        The public website has no sign-in, enrollment, payment, student-record, or employment form. Links to the
+                        Student Information System, Learning Management System, and Human Resources portal lead to separate
+                        systems. This notice does not describe the data those systems collect.
+                    </p>
                 </section>
 
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Legal Basis for Processing
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        SJSFI processes personal information based on the following legal grounds:
-                    </p>
-                    <ul className="text-black font-normal text-base md:text-lg pt-4 ml-6 space-y-2 list-disc">
-                        <li><strong>Consent:</strong> Express consent from data subjects or parents/guardians for minors</li>
-                        <li><strong>Contract:</strong> Performance of enrollment agreements and employment contracts</li>
-                        <li><strong>Legal Obligation:</strong> Compliance with DepEd, CHED, BIR, and other government requirements</li>
-                        <li><strong>Vital Interests:</strong> Protection of health and safety of students and staff</li>
-                        <li><strong>Legitimate Interest:</strong> Educational purposes and institutional operations</li>
+                <section className="space-y-4">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">Purposes and lawful processing</h2>
+                    <ul className="ml-6 list-disc space-y-2 text-black font-normal text-base md:text-lg">
+                        <li>Operate, maintain, and protect the website and its services.</li>
+                        <li>Measure aggregate page visits and website performance.</li>
+                        <li>Respond to inquiries sent directly to the school.</li>
+                        <li>Previously, provide chatbot answers when a visitor chose to use that feature.</li>
                     </ul>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        SJSFI must rely on the lawful basis applicable to each specific purpose under Sections 12 and 13 of the
+                        Data Privacy Act. This notice does not treat consent as the basis for every activity or authorize
+                        collection of sensitive personal information. Where consent is the applicable basis, it should be
+                        obtained for that specific purpose and may be withdrawn subject to legal limitations.
+                    </p>
                 </section>
 
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Data Sharing and Disclosure
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        SJSFI may share personal information with the following parties:
+                <section className="space-y-4">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">Recipients and transfers</h2>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        Data may be processed by Vercel for hosting and performance monitoring, by the database provider
+                        configured for the website, and by email providers when a person contacts the school. Before the
+                        chatbot was disabled, its messages were also sent to the Google Gemini API for embedding and response
+                        generation. The site embeds YouTube content, which can make a direct request to YouTube from a visitor&apos;s
+                        browser.
                     </p>
-                    <ul className="text-black font-normal text-base md:text-lg pt-4 ml-6 space-y-2 list-disc">
-                        <li>Department of Education (DepEd) and Commission on Higher Education (CHED)</li>
-                        <li>Philippine Association of Colleges and Universities Commission on Accreditation (PACUCOA)</li>
-                        <li>Philippine Accrediting Association of Schools, Colleges and Universities (PAASCU)</li>
-                        <li>Healthcare providers for medical emergencies</li>
-                        <li>Law enforcement agencies when required by law</li>
-                        <li>Third-party service providers (payment processors, IT vendors) under strict confidentiality agreements</li>
-                        <li>Other educational institutions for transfer students</li>
-                        <li>Potential employers with student consent for recommendation purposes</li>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        See the{" "}
+                        <a className="underline underline-offset-2" href="https://vercel.com/legal/privacy-policy">Vercel Privacy Policy</a>,{" "}
+                        <a className="underline underline-offset-2" href="https://policies.google.com/privacy">Google Privacy Policy</a>, and{" "}
+                        <a className="underline underline-offset-2" href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.
+                        The terms applicable to historical chatbot requests depend on the API service and billing configuration used at that time.
+                    </p>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        These providers may process information outside the Philippines. The specific database provider,
+                        hosting region, applicable provider terms, and transfer safeguards depend on SJSFI&apos;s deployment
+                        configuration and service agreements.
+                    </p>
+                </section>
+
+                <section className="space-y-4">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">Retention and safeguards</h2>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        The current website code has no automatic deletion schedule for visit totals or historical chatbot
+                        records. Those records remain in the configured database until an authorized administrator removes
+                        them or the database is decommissioned. Providers maintain their own logs under their terms and
+                        retention settings. SJSFI should set and apply retention periods appropriate to each purpose.
+                    </p>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        SJSFI is responsible for applying appropriate organizational, physical, and technical safeguards to
+                        personal data under its control. No system can be guaranteed completely secure.
+                    </p>
+                </section>
+
+                <section className="space-y-4">
+                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">Your rights</h2>
+                    <p className="text-black font-normal text-base md:text-lg">
+                        Subject to the Data Privacy Act and other applicable laws, data subjects may exercise rights including:
+                    </p>
+                    <ul className="ml-6 list-disc space-y-2 text-black font-normal text-base md:text-lg">
+                        <li>Be informed about processing and access personal data held about them.</li>
+                        <li>Object to processing, or withdraw consent when consent is the applicable basis.</li>
+                        <li>Request correction, erasure, or blocking where permitted by law.</li>
+                        <li>Request data portability where the statutory conditions apply.</li>
+                        <li>Seek damages or lodge a complaint with the National Privacy Commission where applicable.</li>
                     </ul>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Data Security Measures
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        SJSFI implements appropriate technical, organizational, and physical security measures to protect personal information:
+                    <p className="text-black font-normal text-base md:text-lg">
+                        To make a request, contact SJSFI using the details above and provide enough information to help locate
+                        the relevant record. Do not include passwords, government ID numbers, or sensitive details in an initial
+                        email. You may also contact the{" "}
+                        <a className="underline underline-offset-2" href="https://privacy.gov.ph/">National Privacy Commission</a>.
                     </p>
-                    <ul className="text-black font-normal text-base md:text-lg pt-4 ml-6 space-y-2 list-disc">
-                        <li>Secure storage systems with access controls and encryption</li>
-                        <li>Regular backup and disaster recovery procedures</li>
-                        <li>Employee training on data protection and confidentiality</li>
-                        <li>Restricted access to personal information on a need-to-know basis</li>
-                        <li>Secure disposal of documents and electronic media</li>
-                        <li>Regular security assessments and system updates</li>
-                        <li>Incident response procedures for data breaches</li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Data Retention
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        SJSFI retains personal information only for as long as necessary to fulfill the purposes for which it was collected:
+                    <p className="text-black font-normal text-base md:text-lg">
+                        Read the{" "}
+                        <Link className="underline underline-offset-2" href="/privacy-policy">Privacy Policy</Link>{" "}
+                        for a plain-language explanation of this website&apos;s data practices.
                     </p>
-                    <ul className="text-black font-normal text-base md:text-lg pt-4 ml-6 space-y-2 list-disc">
-                        <li><strong>Student Records:</strong> Permanently retained as required by DepEd regulations</li>
-                        <li><strong>Employee Records:</strong> Retained for the duration of employment plus applicable statutory periods</li>
-                        <li><strong>Financial Records:</strong> Retained in accordance with BIR and accounting requirements</li>
-                        <li><strong>Website Data:</strong> Automatically deleted after reasonable periods unless consent is given</li>
-                        <li><strong>CCTV Footage:</strong> Retained for 30 days unless required for investigation purposes</li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Your Rights as a Data Subject
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        Under the Data Privacy Act of 2012, you have the following rights:
-                    </p>
-                    <ul className="text-black font-normal text-base md:text-lg pt-4 ml-6 space-y-2 list-disc">
-                        <li><strong>Right to be Informed:</strong> Know how your personal information is processed</li>
-                        <li><strong>Right to Access:</strong> Request copies of your personal information</li>
-                        <li><strong>Right to Object:</strong> Object to certain types of processing</li>
-                        <li><strong>Right to Erasure/Blocking:</strong> Request deletion or blocking of personal information</li>
-                        <li><strong>Right to Rectification:</strong> Request correction of inaccurate personal information</li>
-                        <li><strong>Right to Portability:</strong> Request transfer of personal information in a structured format</li>
-                        <li><strong>Right to Damages:</strong> Seek compensation for damages caused by processing violations</li>
-                    </ul>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        To exercise these rights, please contact our Data Protection Officer using the contact information provided above.
-                        Please note that some rights may be limited by legal or regulatory requirements.
-                    </p>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Updates to This Notice
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        SJSFI reserves the right to update this Data Privacy Notice as necessary to comply with legal requirements
-                        or changes in our data processing practices. Any material changes will be communicated to affected data subjects
-                        through appropriate channels. The updated notice will be posted on our website with the effective date clearly indicated.
-                    </p>
-                </section>
-
-                <section>
-                    <h2 className="text-[#800000] font-semibold text-2xl md:text-3xl">
-                        Complaints and Inquiries
-                    </h2>
-                    <p className="text-black font-normal text-base md:text-lg pt-4">
-                        If you have any questions, concerns, or complaints regarding this Data Privacy Notice or our data processing practices,
-                        please contact us immediately. You may also file a complaint with the National Privacy Commission (NPC) if you believe
-                        your data privacy rights have been violated.
-                    </p>
-                    <div className="text-black font-normal text-base md:text-lg pt-4 space-y-2">
-                        <p><strong>National Privacy Commission</strong></p>
-                        <p>Website: www.privacy.gov.ph</p>
-                        <p>Email: info@privacy.gov.ph</p>
-                        <p>Hotline: (02) 8234-2228</p>
-                    </div>
                 </section>
             </div>
         </div>
